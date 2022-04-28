@@ -1,8 +1,8 @@
-# 목적
+# Motivation
 
-# 금융 데이터 형태
+# Essential Types of Financial Data
 
-# 정규화 된 금융 데이터 (Bar) 
+# Bars
 ## Standard Bar
 ### Time Bar, Tick Bar
 ### Volume Bar, Dollar Bar
