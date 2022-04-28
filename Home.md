@@ -11,7 +11,7 @@
     <br>
 </div>
 
-## 어떤 내용을 포함하고 있을까요
+## 연구 방향
 <div align="center">
     <br>
 </div>
