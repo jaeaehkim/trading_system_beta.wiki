@@ -1,5 +1,5 @@
 
-# 머신러닝에 기반한 트레이딩 리서치
+# Trading Research Based on Machine Learning
 
 <div align="center">
     <br>
@@ -11,7 +11,7 @@
     <br>
 </div>
 
-## 연구 방향
+## Research Direction
 <div align="center">
     <br>
 </div>
@@ -20,7 +20,11 @@
 많은 ML 관련 서적에선 '트레이딩'이란 도메인의 관점을 무시하고 기술을 적용하는 경향이 있습니다. ML 모델 자체에 집중하는 연구가 아닌 ML을 트레이딩에 어떻게 적용할 것인지, 어떻게 엔진과 파이프라인을 구성할지 연구합니다.
 - 해당 연구는 마르코즈 로페즈 데 프라도의 "Advances in Financial Machine Learning"에 기반합니다.
 
-## Wiki 추천 리딩 순서
+<div align="center">
+    <br>
+</div>
+
+## Recommended Reading Order
 ### Data Analysis
 1. Data Structures
 2. Labeling
