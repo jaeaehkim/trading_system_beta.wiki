@@ -49,3 +49,10 @@
 16. Structural Breaks
 17. Entropy Features
 18. Microstructural Features
+
+## From Research to Production Level
+### Architecture
+1. General System Architecture
+2. DB System Architecture
+3. Simulator System Architecture
+4. Trader System Architecture
