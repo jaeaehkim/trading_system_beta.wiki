@@ -27,10 +27,10 @@
 ## Recommended Reading Order
 ### Data Analysis
 1. [Data Structures](https://github.com/jaeaehkim/trading_system_beta/wiki/Data-Structures)
-2. Labeling
-3. Sample Weights
+2. [Labeling](https://github.com/jaeaehkim/trading_system_beta/wiki/Labeling)
+3. [Sample Weights](https://github.com/jaeaehkim/trading_system_beta/wiki/Sample-Weights)
 ### Modelling
-4. Ensemble Methods
+4. [Ensemble Methods](https://github.com/jaeaehkim/trading_system_beta/wiki/Ensemble-Methods)
 5. Cross-Validataion in Model
 6. Feature Importance
 7. Hyper-Parameter Tuning with Cross-Validation
