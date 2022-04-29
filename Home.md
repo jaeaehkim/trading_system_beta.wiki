@@ -1,11 +1,11 @@
 
-# Trading Research Based on Machine Learning
+# Trading System Based on Machine Learning
 
 <div align="center">
     <br>
 </div>
 
-> Beta version으로 제공한 Repository에 대한 이론적 기반을 정리하는 Wiki 입니다.
+> Beta version으로 제공한 Repository에 대한 이론적 기반을 정리하고 이에 근거해 System Architecture를 설계합니다.
 
 <div align="center">
     <br>
