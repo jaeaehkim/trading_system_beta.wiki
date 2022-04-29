@@ -31,18 +31,18 @@
 3. [Sample Weights](https://github.com/jaeaehkim/trading_system_beta/wiki/Sample-Weights)
 ### Modelling
 4. [Ensemble Methods](https://github.com/jaeaehkim/trading_system_beta/wiki/Ensemble-Methods)
-5. Cross-Validataion in Model
-6. Feature Importance
-7. Hyper-Parameter Tuning with Cross-Validation
+5. [Cross-Validataion in Model](https://github.com/jaeaehkim/trading_system_beta/wiki/Cross-Validataion-in-Model)
+6. [Feature Importance](https://github.com/jaeaehkim/trading_system_beta/wiki/Feature-Importance)
+7. [Hyper-Parameter Tuning with Cross-Validation](https://github.com/jaeaehkim/trading_system_beta/wiki/Hyper-Parameter-Tuning-with-Cross-Validation)
 ### Backtesting
-8. Bet Sizing
-9. Dangers of Backtesting
-10. Backtesting through Cross-Validation
-11. Backtest Statistics
-12. Machine Learning Asset Allocation
+8. [Bet Sizing](https://github.com/jaeaehkim/trading_system_beta/wiki/Bet-Sizing)
+9. [Dangers of Backtesting](https://github.com/jaeaehkim/trading_system_beta/wiki/Dangers-of-Backtesting)
+10. [Backtesting through Cross-Validation](https://github.com/jaeaehkim/trading_system_beta/wiki/Backtesting-through-Cross-Validation)
+11. [Backtest Statistics](https://github.com/jaeaehkim/trading_system_beta/wiki/Backtest-Statistics)
+12. [Machine Learning Asset Allocation](https://github.com/jaeaehkim/trading_system_beta/wiki/Machine-Learning-Asset-Allocation)
 ### Additional
 #### Details
-13. Fractionally Differentiated Features
+13. [Fractionally Differentiated Features](https://github.com/jaeaehkim/trading_system_beta/wiki/Fractionally-Differentiated-Features)
 14. Backtesting on Syntehtic Data
 15. Understanding Strategy Risk
 #### Useful Financial Features
