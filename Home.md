@@ -50,6 +50,10 @@
 17. Entropy Features
 18. Microstructural Features
 
+<div align="center">
+    <br>
+</div>
+
 ## From Research to Production Level
 ### System Architecture
 1. [General System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/General-System-Architecture)
