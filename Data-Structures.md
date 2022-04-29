@@ -31,6 +31,40 @@
     1) 실질적으로 주식을 거래하는 사람 입장에선 '거래 개수'가 중요한 것이 아니라 '거래 금액'이기 때문에 '거래 금액' 기반 추출이 더 질 좋은 데이터를 만들어 냄
     2) 주식의 경우 회사 사정에 따라 액면분할, 발행주식수 변경이 된다. 코인의 경우도 더 찍어낼 수 있다. 해당 volume을 constant하게 하는 경우 왜곡 가능.
 - 이런 근거에 따라 실제로 IID를 체크해보면 Volume Bars 보다 좋게 나옴
+- 이해를 돕기 위해 위의 내용을 코드로 표현하면 다음과 같다.
+```python
+def get_bar_index(df, mode, unit=None):
+    assert mode in ['time', 'tick', 'volume', 'dollar']
+    df0 = df.reset_index().rename(columns={'dates': 'time'})
+    num_days = (df0.time.values[-1] - df0.time.values[0]).astype('timedelta64[D]').astype(int)
+    t, ts = df0['price' if mode == 'tick' else mode], 0
+    idx, diff = [], []
+    if mode == 'time':
+        assert unit in [None, '1d']
+        t, m = t.dt.date, '1d'
+        idx.append(0)
+        for i, (before, after) in enumerate(zip(t.values[:-1], t.values[1:]), 1):
+            if after-before >= timedelta(days=1):
+                idx.append(i)
+        diff.append(0)
+    elif mode == 'tick':
+        m = len(df0) // num_days if unit is None else unit
+        for i, _ in enumerate(t):
+            ts += 1
+            if ts == m:
+                ts = 0
+                idx.append(i)
+        diff.append(0)
+    else:
+        m = t.values.sum() // num_days if unit is None else unit
+        for i, x in enumerate(t):
+            ts += x
+            if ts >= m:
+                idx.append(i)
+                diff.append(ts)
+                ts = 0
+    return idx, (m, np.std(diff))
+```
 ## Information-Driven Bars
 - 이전엔 거래량, 거래금액으로 추출하는 함수를 구성하였다면 이번엔 정보를 좀 더 입체적으로 파악하는 함수를 통해 표본을 추출하는 것으로 세계관을 확장시킬 수 있다.
 - 정보의 양을 어떻게 정량화 시킬 것인지가 핵심이고, 이전엔 거래량,거래금액이 Constant였다면 조금 더 Dynamic하게 바뀌었다고 이해하면 됨.
@@ -107,7 +141,47 @@ for row in data.rows:
 - 이런 Bars를 만든 상태에서 추가로 한 번 더 Filtering(Sampling Features)을 거쳐야 하는 이유가 있다.
   1. 몇몇 ML 알고리즘은 표본 크기에 학습 속도가 기하급수적으로 증가하는 경향이 있다. (ex. SVM)
   2. ML 알고리즘과 사람이 학습하는 과정을 생각해보면 모든 문제를 다 학습하는 것보다는 시험에 자주 나오고 중요한 문제를 학습하는게 중요하다. 이를 위해 '학습 유관 데이터'를 선별해주는 것이 정교한 예측을 하는 모델을 만들어 낼 가능성이 높아진다.
-- Sampling 기법 2가지, Sampling for Reduction & Event-Based Sampling을 소개한다. 후자가 핵심.
+- Down Sampling 기법 2가지, Sampling for Reduction & Event-Based Sampling을 소개한다. 후자가 핵심.
 ## Sampling for Reduction
+- 아주 간단한 기법으로 정말 속도만을 위해 하는 방식이라고 볼 수 있다. 이는 B2C 서비스 등 속도가 중요하고 성능이 조금은 낮아도 되는 경우에 가성비 좋게 사용할 수 있다.
+   1. Linespace Sampling
+      - 순차적으로 표본을 추출한다. 다만, 초기값으로 어떤 간격(seed)에 의해 할 것인지에 민감하다는 단점이 존재함.
+   2. Uniform Sampling
+      - Linespace Sampling을 보완하기 위해서 전체 Bar에서 균일하게 표본을 Sampling 하는 방식으로 최종 bar의 개수가 일정해진다.
 ## Event-Based Sampling
+- ML Model의 핵심은 똑똑한 투자자를 여러 명 만들어 그것을 netting하여 Meta Strategy를 만드는 과정의 많은 부분을 자동화 하는 것에 강점이 있다.
+- 똑똑한 투자자 한 명의 관점에서 투자 방식을 고민해보면 많은 기회는 변동성이 터지는 순간에 발생한다는 점을 목격할 수 있다. 그 구간에서 많은 Alpha가 존재한다. 
+- 다른 여러 구간에서 잘 맞춰도 Alpha가 많이 존재하는 구간에서 잘 맞추지 못한다면 이는 좋은 모델이라 할 수 없을 것이다.
+- 해당 구간에 좀 더 가중치를 주어서 학습하게 해주는 걸 도와주는 방식이 Event-Based Sampling이라고 보면 된다.
+- 다양한 방법이 존재하지만, 산업공학에서 품질 관리를 위해 사용하느 CUSUM filter에 대해 소개한다.
 ### The CUSUM Filter
+1. ![2 5 2 1_1](https://user-images.githubusercontent.com/35058063/165881598-c17c484c-9fc8-413c-bcb0-4f039786cd7b.PNG)
+2. ![2 5 2 1_2](https://user-images.githubusercontent.com/35058063/165881602-5ca9a461-bc82-473b-b44f-dd9cb7d3e09f.PNG)
+3. ![2 5 2 1_3](https://user-images.githubusercontent.com/35058063/165881603-aa45a185-e89d-41c0-acab-6e6cab928314.PNG)
+4. ![2 5 2 1_4](https://user-images.githubusercontent.com/35058063/165881604-b007c2a4-c156-400e-87b4-09401af4f9cf.PNG)
+- CUSUM Filter의 핵심은 측정 값이 목표 값의 평균으로부터 얼마나 벗어났는지를 찾도록 설계되어 있다.
+- IID한 관측값 y_t를 정의하고, 다음 y_t의 누적 합계를 S_t로 정의하자. E_(t-1)[y_t]는 previous t까지의 지수이동평균 또는 y_(t-1)로 표현할 수 있다.
+- S_t의 값을 통해 현재 값이 평균으로 얼마나 벗어났는지 측정할 수 있다. 이때, 임계값 h를 설정한다. h를 넘어가는 순간마다 Sampling 할 수 있다.
+- 4.의 식에선 상향/하향의 개념으로 확장해서 상향/하향 S_t와 상향/하향 h를 설정할 수 있다. 그리고 이들의 절대값을 기준으로 샘플링하여 조금 더 정교하게 추출이 가능함.
+- 임계값을 현재는 constant로 가정하지만 여러 기법을 활용하여 확장할 수 있다. 이론적으로 Structural Breaks, Entropy Features, Microstructural Features등 다양하게 확장 가능하다.
+- 상향/하향 개념으로 확장된 CUSUM Filter를 코드로 표현하면 다음과 같다.
+```python
+def getTEvents(gRaw, upper, lower=None):
+    if lower is None:
+        lower = - upper
+    assert (upper >=0 and lower <= 0)
+    tEvents, sPos, sNeg = [], 0, 0
+    diff = gRaw.diff()
+    for i, change in enumerate(diff.values[1:]):
+        sPos, sNeg = max(0, sPos + change), min(0, sNeg + change)
+
+        if sNeg < lower:
+            sNeg = 0
+            tEvents.append(i)
+
+        if sPos > upper:
+            sPos = 0
+            tEvents.append(i)
+
+    return gRaw.index[tEvents]
+```
