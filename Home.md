@@ -40,3 +40,12 @@
 10. Backtesting through Cross-Validation
 11. Backtest Statistics
 12. Machine Learning Asset Allocation
+### Additional
+#### Details
+13. Fractionally Differentiated Features
+14. Backtesting on Syntehtic Data
+15. Understanding Strategy Risk
+#### Useful Financial Features
+16. Structural Breaks
+17. Entropy Features
+18. Microstructural Features
