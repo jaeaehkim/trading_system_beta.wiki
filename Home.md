@@ -26,7 +26,7 @@
 
 ## Recommended Reading Order
 ### Data Analysis
-1. Data Structures
+1. [Data Structures](https://github.com/jaeaehkim/trading_system_beta/wiki/Data-Structures)
 2. Labeling
 3. Sample Weights
 ### Modelling
