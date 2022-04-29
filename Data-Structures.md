@@ -34,12 +34,33 @@
 ## Information-Driven Bars
 - 이전엔 거래량, 거래금액으로 추출하는 함수를 구성하였다면 이번엔 정보를 좀 더 입체적으로 파악하는 함수를 통해 표본을 추출하는 것으로 세계관을 확장시킬 수 있다.
 - 정보의 양을 어떻게 정량화 시킬 것인지가 핵심이고, 이전엔 거래량,거래금액이 Constant였다면 조금 더 Dynamic하게 바뀌었다고 이해하면 됨.
-### Tick Imbalance Bars
-````For any given $t$, where $p_t$ is the price associated with $t$ and $v_t$ is volume, the tick rule $b_t$ is defined as:````
-> `$$b_t = \begin{cases} b_{t-1}, & \mbox{if } \Delta p_t\mbox{=0} \\ |\Delta p_t| / \Delta p_{t}, & \mbox{if } \Delta p_t \neq\mbox{0} \end{cases}$$`
+- 대표적으로 Tick/Volume/Dollar Imbalance Bars(TIB,VIB,DIB)와 Tick/Volume/Dollar Runs Bars (TRB,VRB,DRB)가 존재함.
+- Imbalance Bar와 Runs Bar의 차이는 대규모 거래자의 흔적을 남긴 매수 주문(Iceberg orders)에 대한 아이디어를 추가로 포함했느냐 여부이다.
+### Tick Imbalance Bars (TIB)
+1. ![2 3 2 1_1](https://user-images.githubusercontent.com/35058063/165881559-a4576dad-c6ae-4f64-a7c2-c14614f8a89b.PNG)
+2. ![2 3 2 1_3](https://user-images.githubusercontent.com/35058063/165881564-39512f18-07fd-4c75-8e83-9e28392f8510.PNG) ![2 3 2 1_2](https://user-images.githubusercontent.com/35058063/165881562-22d180f0-f2fc-4e2b-9d3c-bf7b25699fc4.PNG)
+3. ![2 3 2 1_4](https://user-images.githubusercontent.com/35058063/165881565-229dbeb9-e613-479d-98eb-733386eec5b0.PNG)
+4. ![2 3 2 1_6](https://user-images.githubusercontent.com/35058063/165881568-47b1b2bf-caa4-45f7-9b26-acd186ea0c65.PNG) ![2 3 2 1_5](https://user-images.githubusercontent.com/35058063/165881567-a2aa1d3a-9a68-4d40-af1c-5e54e320a9f4.PNG) 
+5. ![2 3 2 1_7](https://user-images.githubusercontent.com/35058063/165881569-cea050e1-3a5f-43fc-9840-6e0dbfd96df8.PNG)
+6. ![2 3 2 1_9](https://user-images.githubusercontent.com/35058063/165881575-578defeb-dee9-479d-8563-e16448fdf47a.PNG)
+- tick의 sequence가 있다고 가정, p_t 는 tick t(시간)에 연계된 가격, v_t 는 tick t(시간)에 연계된 거래량
+- b_t는 p_t & v_t를 이용해 정의한 규칙. 일종의 틱 단위의 변화량(추세)를 표현한 것이고, b_t가 일정한 방향으로 가는 케이스가 나오면 이때 tick의 imbalance한 현상이 나온 것이고 그때를 추출한다는 것이 핵심이다. 이를 위해 theta_t를 정의.
+- theta_t를 연속적(확률적)으로 바꾼 식을 통해 표현할 수 있고, P(b_t=1) + P(b_t=-1) = 1 이라는 제한 조건으로 식을 변경할 수 있음
+- E0[T] 는 previous bars의 지수가중이동평균(ewma)로 계산 가능하고, 2P[b_t=1]-1 은 previous bars의 지수가중이동평균(ewma)로 계산 가능하다.
+- TIB는 다음 조건을 만족하는 부분 집합을 T*로 다음과 같이 정의 가능하다.
 
 ### Volume/Dollar Imbalance Bars
-```
+1. ![2 3 2 2_1](https://user-images.githubusercontent.com/35058063/165881576-ce7a428d-2250-48c9-9c54-a8b6e57b6343.PNG)
+2. ![2 3 2 2_2](https://user-images.githubusercontent.com/35058063/165881579-6d8e7a3e-b233-4980-b73f-2befa091cec4.PNG)
+3. ![2 3 2 2_3](https://user-images.githubusercontent.com/35058063/165881580-708764a1-9003-41e3-ac2c-a4bf297e3da2.PNG)
+4. ![2 3 2 2_4](https://user-images.githubusercontent.com/35058063/165881583-ec19d23f-bd28-4eea-8d25-0b492cf5f691.PNG)
+5. ![2 3 2 2_5](https://user-images.githubusercontent.com/35058063/165881585-26cc24eb-b85a-4653-8b2b-674328671ea1.PNG)
+6. ![2 3 2 2_6](https://user-images.githubusercontent.com/35058063/165881586-98c8eca5-23fc-4ce4-a35c-482e8f1931bd.PNG)
+- VIB, DIB는 TIB의 세계관을 조금 더 확장시킨 것이다. p_t를 통해서만 information의 imbalance를 찾아낼 것이냐 v_t란 정보를 추가로 활용해서 찾아낼 것이냐의 문제임.
+- v_t를 추가하는게 왜 좋을지는 Researcher의 논리를 통해서 이론적 근거를 확보해야 한다. 이 근거는 volume/dollar bars를 생성하는 경우와 동일함.
+- theat_t를 p_t * v_t로 확장하였고, 이에 따라 식이 일부 변경되었다. 근본적인 논리는 TIB와 동일하다. 
+- 위 수식의 논리를 좀 더 명징하게 표현하기 위해 아래 pseudo code를 첨부하였다.
+```python
 num_prev_bars = 3
 expected_num_ticks_init = 100000
 expected_num_ticks = expected_num_ticks_init
@@ -67,15 +88,26 @@ for row in data.rows:
         expected_imbalance = ewma(imbalance_array, window = num_prev_bars * expected_num_ticks)
 ```
 ### Tick Runs Bars
+1. ![2 3 2 3_1](https://user-images.githubusercontent.com/35058063/165881587-8c56ac8e-2482-438c-823f-591cd9e8d2e0.PNG)
+2. ![2 3 2 3_2](https://user-images.githubusercontent.com/35058063/165881590-cf699e7e-5f53-4295-a8d3-fb740c9d820d.PNG)
+3. ![2 3 2 3_3](https://user-images.githubusercontent.com/35058063/165881592-6e6d978f-f84c-4d37-bac4-e13ef24ee7e9.PNG)
+- TIB와 근본적인 원리는 동일하다. 대량 거래자들의 분할 주문의 흔적을 찾기 위해서 theta_t의 모델링을 다르게 한 것이 주요한 차이점이다. 이를 수식적으론 max를 활용하여 b_t=1,-1 각각의 경우를 나눠서 본다는 점이 이 부분을 반영한 것이다.
+- theta_t의 모델링 외에 다른 것들의 원리는 동일. 
+- 즉, T*를 보면 Iceberg orders가 많으면 낮은 T값에서 빈번하게 추출될 것이고 주요한 부분에서 ML model이 학습할 기회를 제공하는 좋은 데이터가 되는 처리라고 볼 수 있음.
+- 여기에 더해 Iceberg orders가 적으면 TIB에 비해 sequence가 sparse하게 될 가능성이 존재함.
 ### Volume/Dollar Runs Bars
+1. ![2 3 2 4_1](https://user-images.githubusercontent.com/35058063/165881594-511506bc-5c30-4dce-841d-2a9603279917.PNG)
+2. ![2 3 2 4_2](https://user-images.githubusercontent.com/35058063/165881595-6a4f648f-5551-4d3a-9f69-94ba98a5f4cf.PNG)
+3. ![2 3 2 4_3](https://user-images.githubusercontent.com/35058063/165881597-4d84c28d-8345-4382-83c2-b4ffd83604f7.PNG)
+- VIB/DIB와의 핵심 차이는 위에서 서술한 TIB vs TRB와 동일함.
+- TRB와 VRB/DRB의 차이는 theta_t의 모델링에 v_t를 추가했다는 점이며 이를 추가한 근거는 TIB에서 VIB/DIB로 확장하는 근거와 동일함
 # Sampling Features
+- 처음 시작했던 Financial raw data -> Bars(Time/Volume/Dollar Bars -> TIB/DIB/VIB -> TRB/DRB/VRB) 까지 확장했다.
+- 좋은 Bars를 만드는 목적은 데이터를 시그널을 최대한 유지하면서 IID하게 만들기 위함이고, 이는 ML model의 학습을 극대화 시키는 것에 있다.
+- 이런 Bars를 만든 상태에서 추가로 한 번 더 Filtering(Sampling Features)을 거쳐야 하는 이유가 있다.
+  1. 몇몇 ML 알고리즘은 표본 크기에 학습 속도가 기하급수적으로 증가하는 경향이 있다. (ex. SVM)
+  2. ML 알고리즘과 사람이 학습하는 과정을 생각해보면 모든 문제를 다 학습하는 것보다는 시험에 자주 나오고 중요한 문제를 학습하는게 중요하다. 이를 위해 '학습 유관 데이터'를 선별해주는 것이 정교한 예측을 하는 모델을 만들어 낼 가능성이 높아진다.
+- Sampling 기법 2가지, Sampling for Reduction & Event-Based Sampling을 소개한다. 후자가 핵심.
 ## Sampling for Reduction
 ## Event-Based Sampling
 ### The CUSUM Filter
-### Volume/Dollar Imbalance Bars
-### Tick Runs Bars
-### Volume/Dollar Runs Bars
-# Sampling Features
-## Sampling for Reduction
-## Event-Based Sampling
-### The CUSUM Filter> * 
