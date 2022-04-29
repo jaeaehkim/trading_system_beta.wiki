@@ -52,7 +52,7 @@
 
 ## From Research to Production Level
 ### System Architecture
-1. General System Architecture
-2. DB System Architecture
-3. Simulator System Architecture
-4. Trader System Architecture
+1. [General System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/General-System-Architecture)
+2. [DB System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/DB-System-Architecture)
+3. [Simulator System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/Simulator-System-Architecture)
+4. [Trader System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/Trader-System-Architecture)
