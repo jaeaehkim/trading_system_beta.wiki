@@ -32,13 +32,50 @@
     2) 주식의 경우 회사 사정에 따라 액면분할, 발행주식수 변경이 된다. 코인의 경우도 더 찍어낼 수 있다. 해당 volume을 constant하게 하는 경우 왜곡 가능.
 - 이런 근거에 따라 실제로 IID를 체크해보면 Volume Bars 보다 좋게 나옴
 ## Information-Driven Bars
-- 이전엔 거래량, 거래금액으로 추출 함수를 구성하였다면 이번엔 새로운 정보가 도달한 경우에 더 빈번한 표본을 추출하는 것으로 세계관을 확장시킬 수 있다.
-- 
+- 이전엔 거래량, 거래금액으로 추출하는 함수를 구성하였다면 이번엔 정보를 좀 더 입체적으로 파악하는 함수를 통해 표본을 추출하는 것으로 세계관을 확장시킬 수 있다.
+- 정보의 양을 어떻게 정량화 시킬 것인지가 핵심이고, 이전엔 거래량,거래금액이 Constant였다면 조금 더 Dynamic하게 바뀌었다고 이해하면 됨.
 ### Tick Imbalance Bars
+````For any given $t$, where $p_t$ is the price associated with $t$ and $v_t$ is volume, the tick rule $b_t$ is defined as:````
+> `$$b_t = \begin{cases} b_{t-1}, & \mbox{if } \Delta p_t\mbox{=0} \\ |\Delta p_t| / \Delta p_{t}, & \mbox{if } \Delta p_t \neq\mbox{0} \end{cases}$$`
+
 ### Volume/Dollar Imbalance Bars
+```
+num_prev_bars = 3
+expected_num_ticks_init = 100000
+expected_num_ticks = expected_num_ticks_init
+cum_theta = 0
+num_ticks = 0
+imbalance_array = []
+imbalance_bars = []
+bar_length_array = []
+for row in data.rows:
+    # Track high,low,close, volume info  
+    num_ticks += 1
+    tick_rule = get_tick_rule(price, prev_price)
+    volume_imbalance = tick_rule * row['volume']
+    imbalance_array.append(volume_imbalance)
+    cum_theta += volume_imbalance
+    if len(imbalance_bars) == 0 and len(imbalance_array) >= expected_num_ticks_init:
+        expected_imbalance = ewma(imbalance_array, window=expected_num_ticks_init)
+       
+    if abs(cum_theta) >= expected_num_ticks * abs(expected_imbalance):
+        bar = form_bar(open, high, low, close, volume)
+        imbalance_bars.append(bar)
+        bar_length_array.append(num_ticks)
+        cum_theta, num_ticks = 0, 0
+        expected_num_ticks = ewma(bar_lenght_array, window=num_prev_bars)
+        expected_imbalance = ewma(imbalance_array, window = num_prev_bars * expected_num_ticks)
+```
 ### Tick Runs Bars
 ### Volume/Dollar Runs Bars
 # Sampling Features
 ## Sampling for Reduction
 ## Event-Based Sampling
 ### The CUSUM Filter
+### Volume/Dollar Imbalance Bars
+### Tick Runs Bars
+### Volume/Dollar Runs Bars
+# Sampling Features
+## Sampling for Reduction
+## Event-Based Sampling
+### The CUSUM Filter> * 
