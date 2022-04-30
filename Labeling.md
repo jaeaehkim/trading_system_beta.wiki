@@ -160,6 +160,21 @@ def applyPtSlonTl(price, events, ptSl, molecule):
 - vertical은 일단 생각하지 않고 익절(pt),손절(sl)라인을 최근 변동성을 활용하여 동적으로 잡아주는 역할을 하고 첫 번째 도달했던 시점을 기록한다.
 
 # Meta-Labeling
-- Triple-Barrier를 활용해서 Labeling을 하고 이를 ML Model에 적용하는 경우에는 ML Model의 Inference는 최종적으로 베팅의 방향을 확률적으로 설정해준다.
-- 
+- Triple-Barrier를 활용해서 Labeling을 하고 이를 ML Model에 적용하는 경우에는 ML Model의 Inference로 side(Long/Short), size(probability)를 출력할 수 있다. 이를 그대로 활용해도 된다. Meta-Labeling의 목적은 하나의 모델로 처리될 수 있는 프로세스를 Decomposition 해서 설계하여 Model의 Metric 중에서 F1-Score를 극대화 시킴에 있다. 이것은 side,size를 결정하는 모델 안에서의 decomposition을 저서에서 얘기하고 있지만 투자하는 프로세스의 모든 부분에서 Meta-Labeling화 시킬 수 있고 decomposition된 모든 부분이 ML Model일 필요도 없다고 생각한다. (Quantametal Way)
+- Meta-Labeling : Detailed decomposition of model
+  1. label을 1차적으로 min return 값을 이용해 1,0으로 붙여서 베팅 여부를 결정 
+  2. pt,sl 수치
+- Question
+  1. model을 decomposing해서 운영하는게 무조건 좋을까?
+    - 모델 관리 비용이 많이 들어감.
+      - 하나의 model 마다 어떻게 labeling 할 것인지, feature들을 어떻게 관리할 것인지 etc
+  2. single-labeling에 이미 다 포함된 것을 잘게 나누어서 세부적으로 하는 것 뿐이기 때문에 main model을 triple-barrier method를 활용해서 train 한 이후에 나머지 부분은 rule-based로 처리하는게 나을 것이라는게 개인적인 생각.
+   - 다양한 1-config = 1-strategy 를 찾아내어 ensemble 시키는 방식
+     - rule에서 필요한 hyper parameter 값들을 config에 포함시키는 방식으로 설계하여 최대한 model search를 할 때 넓은 영역을 탐구할 수 있도록 진행
+       - pt,sl 비대칭
+       - betting model : single prob betting, average prob betting etc
+     - ensemble 시킬 때 거래비용/회전율을 극대화시킬 수 있는 방식으로 설계해야 함. 
+        - 단일 전략 시뮬레이터 / 메타 전략 시뮬레이터 -> Point in Time 방식
+  3. Model의 Metric과 Backtest의 Metric을 구별하는 방식으로 어느정도 Meta-Labeling 기법이 스며들어 갈 것이라고 생각. Meta-Labeling은 비용과 효용간의 Trade-off 관계에 있으므로 적당한 선에서 Decision을 내려줘야 함.
 # Qunatamental Way
+- Meta-Labeling을 확장시킨 개념이다. 결국엔 Meta-Labeling은 정량화된 것 안에서 더 세부적으로 쪼개들어가는 것을 얘기한다면, Quantamental Way는 비정량화된 모든 경험을 정량화 하는 과정을 얘기하는 것이다. 정량화는 헤지펀드가 일하는 프로세스에서 발생하는 모든 의사결정에 적용될 수 있으며 회사 내부에서 얼마나 많은 부분이 정량화 되었는지가 매우 중요한 시대가 올 것이다.
