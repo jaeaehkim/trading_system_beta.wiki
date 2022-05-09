@@ -49,7 +49,8 @@
 16. Structural Breaks
 17. Entropy Features
 18. Microstructural Features
-
+#### Others
+19. Reinforcement Learning
 <div align="center">
     <br>
 </div>
