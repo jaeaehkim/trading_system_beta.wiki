@@ -28,7 +28,7 @@
    - ![4 3_6](https://user-images.githubusercontent.com/35058063/167755180-c7533755-0db2-47f3-8d11-39f3d8d8eab1.PNG)
      - t는 시간 포인트를 의미하고 i는 레이블(train data의 row)의 넘버링을 의미한다. t와i를 구별하여 생각하는 것이 중요.
          - i에는 triple barrier를 위한 [시작점 시간, 끝점 시간]이 쌓여있고 t는 i에 쌓여있는 시간을 하나의 리스트로 flat하게 만든 후 sort한 집합의 원소
-     - {1_(t,i)}_ i라는 이진 **행렬(T x I)**을 구성하고 **벡터 1_(t,i) (1 X T)** 는 [t_(i,0) , t_(i,1)]과 [t-1, t]가 중첩하는 경우(=triple barrier의 시간 구간)에는 해당 i th 이진 행 값에 1을 부여하고 중첩하지 않으면 0을 부여한다. 벡터 값을 설정하는 경우엔 i가 고정되어 있고 t가 1-T까지 변하면서 체크
+     - {1_(t,i)}_ i라는 이진 **행렬**(T x I)을 구성하고 **벡터 1_(t,i) (1 X T)** 는 [t_(i,0) , t_(i,1)]과 [t-1, t]가 중첩하는 경우(=triple barrier의 시간 구간)에는 해당 i th 이진 행 값에 1을 부여하고 중첩하지 않으면 0을 부여한다. 벡터 값을 설정하는 경우엔 i가 고정되어 있고 t가 1-T까지 변하면서 체크
          - 행렬{1_(t,i)} : ![4 3_11](https://user-images.githubusercontent.com/35058063/167763447-153ab3f1-bf85-4e50-952c-531644ce3163.PNG)
      - 위의 작업을 하고 나면 I개의 벡터가 만들어지고 이것을 활용해 '공존 레이블 개수(the number of labels concurrent)'를 다음과 같이 정의 **(행렬의 행의 합)**
      - ![4 3_7](https://user-images.githubusercontent.com/35058063/167756947-a68ffa38-7108-4a23-b3e9-5c91d242eb83.PNG)
