@@ -1,5 +1,5 @@
 
-# Trading System Based on Machine Learning
+# Trading Research and Trading System Architecture  Based on Machine Learning
 
 <div align="center">
     <br>
