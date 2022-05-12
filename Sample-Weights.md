@@ -93,8 +93,12 @@ def mpSampleTW(tl, numCoEvents, molecule):
 # Bagging Classifiers and Uniqueness
 ## Application of average uniquensess
 - Bagging 알고리즘 : n 크기의 train set 'A'가 있다고 가정. m개의 샘플을 복원 추출 진행. 추출할 때 기본적으로 균등 확률분포를 가정하여 A_i 크기 n' (n' < n)을 갖는 train set m개 생성. m개의 train set으로 m개의 model을 생성하고 이를 averaging(regression case)/voting(classification case) 하여 최종 결과 값을 산출 
-   - Issue : 위에서 얘기하는 Bagging 알고리즘에 대한 설명은 ML쪽에서 데이터들이 IID하다는 가정을 하고 이야기한다. 서로 다른 모델이지만 근원적으론 같은 source인 A에서 나온 bootstrap sample을 이용한 것이므로 '중복성'이 발생하게 된다. 다만, source가 IID 할 때는 100개의 모델을 만들어도 중복성이 심각하지 않지만 source가 IID와 멀어질 수록 소수의 모델로만으로도 이미 중복성이 심각해지고 사용하는 연산량에 비해 최종 output 값의 유효성은 변화가 없게 된다. 그러므로 보유하고 있는 train set을 극대화 시켜서 사용하는 방법은 train set을 최대한 IID한 상태로 만들어 놓는 것이 핵심.
-   - Solution : 평균 고유성(average uniqueness)을 활용한 1차적인 해결책 보유하고 있는 train set의 평균적인 고유성을 수치화한 후 해당 비율의 크기로만 bootstrap sample을 만들어 내도록 제한하는 것이다. 예를들면, sklearn의 BaggingClassifier의 파라미터 중 max_samples(비율)의 값으로 평균고유성(average uniqueness)을 활용하는 것이다. [sklearn.ensemble.BaggingClassifier 참고 링크](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.BaggingClassifier.html)
+   - Issue
+       - 위에서 얘기하는 Bagging 알고리즘에 대한 설명은 ML쪽에서 데이터들이 IID하다는 가정을 하고 이야기한다. 서로 다른 모델이지만 근원적으론 같은 source인 A에서 나온 bootstrap sample을 이용한 것이므로 '중복성'이 발생하게 된다. 
+       - 다만, source가 IID 할 때는 100개의 모델을 만들어도 중복성이 심각하지 않지만 source가 IID와 멀어질 수록 소수의 모델로만으로도 이미 중복성이 심각해지고 사용하는 연산량에 비해 최종 output 값의 유효성은 변화가 없게 된다. 그러므로 보유하고 있는 train set을 극대화 시켜서 사용하는 방법은 train set을 최대한 IID한 상태로 만들어 놓는 것이 핵심.
+   - Solution
+      - 평균 고유성(average uniqueness)을 활용한 1차적인 해결책 보유하고 있는 train set의 평균적인 고유성을 수치화한 후 해당 비율의 크기로만 bootstrap sample을 만들어 내도록 제한하는 것이다. 
+      - 예를들면, sklearn의 BaggingClassifier의 파라미터 중 max_samples(비율)의 값으로 평균고유성(average uniqueness)을 활용하는 것이다. [sklearn.ensemble.BaggingClassifier 참고 링크](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.BaggingClassifier.html)
 ### Code
 ```python
 self._model = self.model_generator.model(type=self._config['model_type'],
@@ -171,7 +175,9 @@ def seqBootstrap(indM, sLength=None):
 
 # Return Attribution
 - Concept
-   - IID에 근접한 Bootstrap sample을 했다는 가정 하에 이를 바로 Model에 훈련 시킬 수도 있겠지만 한 번 더 처리를 함으로써 Model 학습의 유효성을 더 높일 수 있다. 이번 처리하는 방법의 가설은 "모든 표본의 중요성이 동일하지 않다"를 바탕으로 한다. 즉, 특정 레이블 행은 절대 수익률의 크기가 큰 경우가 있고, 다른 행은 작은 경우가 있다. 이런 경우, 절대 수익률의 크기가 큰 경우에 집중해서 학습하는게 바람직하다고 볼 수 있다. 수능 기출 문제에서 배점이 큰 항목을 중점적으로 공부하는게 훨씬 중요하다는 뜻과 일맥상통한다. Return Attribution은 수익률의 크기를 정량화하여 표본 가중값을 설정하는 방식이다.
+   - IID에 근접한 Bootstrap sample을 했다는 가정 하에 이를 바로 Model에 훈련 시킬 수도 있겠지만 한 번 더 처리를 함으로써 Model 학습의 유효성을 더 높일 수 있다. 이번 처리하는 방법의 가설은 "모든 표본의 중요성이 동일하지 않다"를 바탕으로 한다. 
+   - 즉, 특정 레이블 행은 절대 수익률의 크기가 큰 경우가 있고, 다른 행은 작은 경우가 있다. 이런 경우, 절대 수익률의 크기가 큰 경우에 집중해서 학습하는게 바람직하다고 볼 수 있다. 
+   - 수능 기출 문제에서 배점이 큰 항목을 중점적으로 공부하는게 훨씬 중요하다는 뜻과 일맥상통한다. Return Attribution은 수익률의 크기를 정량화하여 표본 가중값을 설정하는 방식이다.
 - Mathematical Expression
   1. ![image](https://user-images.githubusercontent.com/35058063/167980959-6fe8bf26-fa66-40fa-8ac9-d8b3c0ba8b20.png)
   2. ![image](https://user-images.githubusercontent.com/35058063/167980967-5d587bc0-ea64-41ba-a248-be3e42058f4e.png)
@@ -206,8 +212,10 @@ fit = clf.fit(train_input, train_label, sample_weight=train_weight) # train_weig
    - Adaptive Markets (Lo, A. 2017) 의 가설인 "과거의 예제는 새로운 것보다 연관성이 떨어진다"를 바탕으로 가중값을 한 번 더 줄 수 있다. 간단한 모형인 선형-감쇄 모델을 활용한다.
 - Issue
    - 데이터를 IID화 하여 만드는데 Time-Decay를 고려한다는 건 모순이 아닌가?
-      - A) 진정한 IID라는 것은 없고 preprocessing을 통해서 최대한 stationary하게 만들어 IID스럽게 만드는 것일 뿐이다. IID의 정의를 생각해보면 금융 데이터의 source를 보건대 진정한 IID를 만들 순 없다. 다만, 모델의 효율적이고 유효한 학습과 output의 안정성을 위해서 전처리를 하는 것이다. 이를 고려해보면, 아직 덜 처리된 부분이 남아있을 것이고 이러한 부분은 time-dependent한 부분이 있다. 이 부분에 관해선 Time-Decay를 통해서 개선할 수 있다고 본다.
-   - 실전 application 측면에서 sample 개수에 따라 weights가 계속 바뀌게 되기 때문에 walk-forward하게 model을 업데이트 하는 경우에 reproducibility를 만족시키기 쉽지 않다. 즉, 모니터링 결과와 실전 결과를 같게 만들려면 기술적으로 더 많은 작업이 요구된다. 고민해보면 DB 설계를 할 때 이를 위해 저장해야하는 table을 여러 개 만들어야 한다.
+      - 진정한 IID라는 것은 없고 preprocessing을 통해서 최대한 stationary하게 만들어 IID스럽게 만드는 것일 뿐이다. IID의 정의를 생각해보면 금융 데이터의 source를 보건대 진정한 IID를 만들 순 없다. 
+      - 다만, 모델의 효율적이고 유효한 학습과 output의 안정성을 위해서 전처리를 하는 것이다. 이를 고려해보면, 아직 덜 처리된 부분이 남아있을 것이고 이러한 부분은 time-dependent한 부분이 있다. 이 부분에 관해선 Time-Decay를 통해서 개선할 수 있다고 본다.
+   - 실전 application 측면에서 sample 개수에 따라 weights가 계속 바뀌게 되기 때문에 walk-forward하게 model을 업데이트 하는 경우에 reproducibility를 만족시키기 쉽지 않다. 즉, 모니터링 결과와 실전 결과를 같게 만들려면 기술적으로 더 많은 작업이 요구된다. 
+     - 고민해보면 DB 설계를 할 때 이를 위한 부분을 만들어야 하고 일정 시간 단위로 weights 정보 table을 계속 쌓아야 한다.
 ## Code
 ```python
     def __getTimeDecay(self, tW, clfLastW=1.):
