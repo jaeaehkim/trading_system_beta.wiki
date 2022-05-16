@@ -50,19 +50,75 @@
 # Random Forest
 ## Cocept
 - Decision Tree는 과적합 되기 쉽다고 알려져 있고 각 DT가 과적합 되어 있다면 이를 활용해 단순한 Forest를 만들 경우 Bagging된 모델의 Variance를 증가시킨다.
+- 최우선 과제는 개별 DT가 과적합 되지 않도록 노력하는 것이고 이후에 'Random' Forest를 활용해 Aggregation된 모델의 Variance를 낮춘다.
 - Details & Reference 
   - [Decision Tree](https://en.wikipedia.org/wiki/Decision_tree)  
   - [Random Forest](https://en.wikipedia.org/wiki/Random_forest)
   - [Intuitive explanation of Random Forest](https://quantdare.com/random-forest-many-are-better-than-one/)
 ## vs Bagging
+- 공통점 : Random Forest는 개별 추정기(Estimator, 기본 모델)를 독립적으로 Bootstrap Sampling을 가지고 훈련한다는 점에서 비슷하다. 
+- 차이점 : Random Forest는 2차 level의 Randomness를 포함한다.
+  - Bagging은 Feature는 계속 동일하고 Bootstrap 부분에만 Randomness를 넣은 모델인 반면, Random Forest는 개별 추정기(Estimator)를 만들 때 M개의 Feautre 중에서 N개를 랜덤으로 한 번 추출한 후 이를 활용해 Bootstrap Sampling들에 대해 훈련하고 Aggregation 작업을 진행한다. 즉, Bagging과 다르게 2단계(Feature Sampling + Data Bootstrap Sampling)를 거친다.
+  - Bootstrap 표본 크기가 train data set 크기와 일치해야 한다. (Bagging은 상관없다.)
 ## Advantage
-
+- Random Forest는 Bagging과 마찬가지로 예측의 분산을 과적합을 최대한 방지하면서 줄일 수 있다.
+  - Bagging과 마찬가지로 개별 추정기(Estimator) 간의 상관관계가 1에 가까울수록 분산을 줄이는 효과를 거의 못 볼 수 있다.
+- Feature Importance를 계산할 수 있다. 참고) [Feature Importance](https://github.com/jaeaehkim/trading_system_beta/wiki/Feature-Importance)
+### Tips for avoiding Overfitting 
+- Random Forest의 max_features를 낮은 값을 설정. 이는 Tree간의 상관관계를 낮춰줌.
+- Early Stopping : min_weight_fraction_leaf 정규화 매개 변수를 충분히 큰 수로 설정(5%)
+  - ref : [Decision Tree Hyper Params](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html#sklearn.tree.DecisionTreeClassifier)
+- Bagging + DecisionTree & max_samples=avgU (평균 고유성,  [Sample Weights](https://github.com/jaeaehkim/trading_system_beta/wiki/Sample-Weights))
+```python
+(a) clf=DecisionTreeClassifier(criterion='entropy',max_features='auto',class_weight='balanced')
+(b) bc=BaggingClassifier(base_estimator=clf,n_estimators=1000,max_samples=avgU,max_features=1.)
+```
+- Bagging + RandomForest & max_samples=avgU (평균 고유성,  [Sample Weights](https://github.com/jaeaehkim/trading_system_beta/wiki/Sample-Weights))
+```python
+(a) clf=RandomForestClassifier(n_estimators=1,criterion='entropy',bootstrap=False,class_weight='balanced_subsample')
+(b) bc=BaggingClassifier(base_estimator=clf,n_estimators=1000,max_samples=avgU,max_features=1.)
+```
+- Bagging + RandomForest with Sequential Bootstrap ( [Sequential Bootstrap Code](https://github.com/jaeaehkim/trading_system_beta/wiki/Sample-Weights))
+  - RandomForest의 Parameter 부분을 하나 만들어서 사용
+- class_weight = 'balanced_subsample' : [RandomForest Hyper Params](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html?highlight=randomforest#sklearn.ensemble.RandomForestClassifier)
+- Feature의 PCA + RandomForest 
+  - Feature에 PCA를 활용하여 Feature 수를 줄여서 사용한다면 각 개별 추정기인 Decision Tree가 필요로 하는 depth가 줄어들 수 있고 이는 각 개별 추정기의 상관관계를 낮추므로 Variance를 줄이는 것에 효과적이다.
 # Boosting
 ## Concept
--
+- Weak Estimator들을 활용해 더 높은 정확도를 얻어낼 수 있는 지에 대한 의문으로 부터 시작했다. (Bagging은 기본적으로 모든 추정기가 약하면 성능 개선의 효과가 미미하다)
 - Details & Reference
   - [AdaBoost](https://en.wikipedia.org/wiki/AdaBoost) : AdaBoost에 대한 디테일한 설명
-  - [Kearns & Valiant, 1989](https://link.springer.com/article/10.1007/BF00116037) : 약한 추정기를 병합해 더 높은 정확도를 얻을 수 있는 지에 대한 최초의 의문 제시
+  - [Kearns & Valiant, 1989](https://link.springer.com/article/10.1007/BF00116037) : Boosting의 최초 아이디어 제시
   - [How to Develop an AdaBoost Ensemble in Python](https://machinelearningmastery.com/adaboost-ensemble-in-python/)
+## Decision Flow
+![image](https://user-images.githubusercontent.com/35058063/168572033-880fd7de-cd2f-42a0-a3db-7db910b5d051.png)
+
+1. 어떤 추출 확률 분포에 따라 복원을 동반한 추출을 진행하여 '하나'의 train set을 생성 (초기 확률 분포는 Uniform)
+2. 하나의 Estimator를 위의 train set을 활용해 fitting
+3. 위의 Estimator가 performance metric 임계값을 넘어서면 해당 Estimator는 등록하고 아니면 폐기
+4. 이후에 잘못 예측된 label에는 더 많은 가중 값을 부여하고 정확히 예측된 label엔 낮은 가중 값을 부여한다.
+5. N개 추정기 생성할 때까지 반복
+6. N개 모델의 가중 평균이고 가중 vector는 개별 Estimator의 performance(ex. accuracy)에 따라 결정
+- 위의 기본적인 flow는 모든 boosting 알고리즘이 동일하며 가장 유명한 것은 AdaBoost
+
 # Bagging vs Boosting
-# Bagging For Scalability
+## Comparison
+- 각 Estimator를 만들어내는 과정 : Parallel(Bag) vs Sequential(Boost)
+- Estimator 선별 여부 : X(Bag) vs O(Boost)
+- Probability Distribution of Sampling의 변화 : X(Bag) vs O(Boost)
+- Ensemble 예측 값 Average 방식 : Equal(Bag) vs Weight(Boost)
+## In Finance
+- Boosting은 Bias,Variance를 모두 감소시키지만 주어진 Data에 Overfitting하게 하는 요소가 다수 포함되어 있음
+- 금융 데이터는 Underfitting 보다는 Overfitting이 문제기 때문에 기본적으로 Bagging이 선호
+## Bagging For Scalability
+- SVM 같은 경우는 train data의 observation이 100만개 정도 되면 속도가 기하급수적으로 느려짐.
+  - 속도에 비해 최적 보장, 과적합 보장 측면에서 메리트가 없음
+- 개별 Estimator로는 SVM을 사용하고 제한 조건에 과적합이 되지 않도록 설정한 후 bagging을 하게 되면 속도 문제와 과적합 문제를 동시에 해결할 수 있음
+  - [Bagging](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.BaggingClassifier.html?highlight=bagging#sklearn.ensemble.BaggingClassifier) : Bagging 알고리즘은 병렬처리가 가능
+- Scalability Example
+  - Logistic + Bagging (or RandomForest style)
+  - SVM + Bagging (or RandomForest style)
+  - Random Forest + Bagging
+  - Boosting + Bagging (or RandomForest style)
+  - Linear SVC + Bagging (or RandomForest style)
+  - ref : [Combining Models (Bagging style + Base Estimator)](https://github.com/jaeaehkim/trading_system_beta/issues/4)
