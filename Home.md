@@ -50,7 +50,10 @@
 17. Entropy Features
 18. Microstructural Features
 #### Others
-19. [Reinforcement Learning](https://github.com/jaeaehkim/trading_system_beta/wiki/Reinforcement-Learning)
+18. [Machine Learning]
+19. [Deep Learning]
+20. [Reinforcement Learning](https://github.com/jaeaehkim/trading_system_beta/wiki/Reinforcement-Learning)
+
 <div align="center">
     <br>
 </div>
