@@ -59,7 +59,7 @@
 24. [Calculas]
 25. [Optimization]
 26. [Probability Theroy]
-27. 
+
 <div align="center">
     <br>
 </div>
