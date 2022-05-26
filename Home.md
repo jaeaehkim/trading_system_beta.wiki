@@ -53,7 +53,13 @@
 18. [Machine Learning]
 19. [Deep Learning]
 20. [Reinforcement Learning](https://github.com/jaeaehkim/trading_system_beta/wiki/Reinforcement-Learning)
-
+21. [CS : Data Structure]
+22. [CS : Algorithm]
+23. [Linear Algebra]
+24. [Calculas]
+25. [Optimization]
+26. [Probability Theroy]
+27. 
 <div align="center">
     <br>
 </div>
