@@ -41,24 +41,24 @@
 11. [Backtest Statistics](https://github.com/jaeaehkim/trading_system_beta/wiki/Backtest-Statistics)
 12. [Machine Learning Asset Allocation](https://github.com/jaeaehkim/trading_system_beta/wiki/Machine-Learning-Asset-Allocation)
 ### Additional
-#### Details
-13. [Fractionally Differentiated Features](https://github.com/jaeaehkim/trading_system_beta/wiki/Fractionally-Differentiated-Features)
-14. Backtesting on Syntehtic Data
-15. Understanding Strategy Risk
 #### Useful Financial Features
-16. Structural Breaks
-17. Entropy Features
-18. Microstructural Features
+13. [Fractionally Differentiated Features](https://github.com/jaeaehkim/trading_system_beta/wiki/Fractionally-Differentiated-Features)
+14. Structural Breaks
+15. Entropy Features
+16. Microstructural Features
+#### Useful Financial Features
+17. Understanding Strategy Risk
+18. Backtesting on Syntehtic Data
 #### Others
-18. [Machine Learning]
-19. [Deep Learning]
-20. [Reinforcement Learning](https://github.com/jaeaehkim/trading_system_beta/wiki/Reinforcement-Learning)
-21. [CS : Data Structure]
-22. [CS : Algorithm]
-23. [Linear Algebra]
-24. [Calculas]
-25. [Optimization]
-26. [Probability Theroy]
+19. [Machine Learning]
+20. [Deep Learning]
+21. [Reinforcement Learning](https://github.com/jaeaehkim/trading_system_beta/wiki/Reinforcement-Learning)
+22. [CS : Data Structure]
+23. [CS : Algorithm]
+24. [Linear Algebra]
+25. [Calculas]
+26. [Convex Optimization]
+27. [Probability Theroy]
 
 <div align="center">
     <br>
