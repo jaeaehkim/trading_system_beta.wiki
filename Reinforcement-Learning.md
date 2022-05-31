@@ -127,5 +127,11 @@
   - model-free :r^a_s와 P^a_ss`를 모르는 경우 experience를 통해 해결
   - model-based : r^a_s와 P^a_ss`를 모두 아는 경우
 
+# Model-Based (Planning)
+# Model-Free Prediction
+# Model-Free Control
+# Basic of Deep RL
+
+
 
 [DAVID SILVER, UCL Course on RL](https://www.davidsilver.uk/teaching/)
