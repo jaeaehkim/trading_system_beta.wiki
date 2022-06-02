@@ -83,9 +83,8 @@ def fracDiff(series, d, thres=0.01):
 - ![image](https://user-images.githubusercontent.com/35058063/171544121-bf9cc851-9487-42f1-b8b3-64bc9902b9cf.png)
 - ![image](https://user-images.githubusercontent.com/35058063/171544152-a3e2e75d-0d1b-49f0-be28-eda91e653fc0.png)
 - ![image](https://user-images.githubusercontent.com/35058063/171544174-f099e3a5-4690-48cc-8894-08def6121046.png)
-- ![image](https://user-images.githubusercontent.com/35058063/171544291-21e8878a-aceb-4f63-a2cc-dbcb9981eb1f.png)
-- ![image](https://user-images.githubusercontent.com/35058063/171544305-8f918a32-b62a-4b5b-9e22-8cf12ae28e6e.png)
-  - lambda를 이용해서 threshold 일정 수준 이하는 가중값을 삭제하여 가중값의 동일한 벡터를 Xt의 모든 계산에 사용하여 일관성을 부여함.
+- ![image](https://user-images.githubusercontent.com/35058063/171544291-21e8878a-aceb-4f63-a2cc-dbcb9981eb1f.png) ![image](https://user-images.githubusercontent.com/35058063/171544305-8f918a32-b62a-4b5b-9e22-8cf12ae28e6e.png)
+  - lambda를 이용해서 threshold 일정 수준 이하는 가중값을 삭제하여 가중값의 동일한 벡터(길이가 l*로 일정)를 Xt의 모든 계산에 사용하여 일관성을 부여함.
 ```python
 def getWeights_FFD(d, thres):
     w, k = [1.0], 1
