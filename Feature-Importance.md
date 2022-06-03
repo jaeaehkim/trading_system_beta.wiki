@@ -186,16 +186,16 @@ def PCA_rank(dfX):
 - ![image](https://user-images.githubusercontent.com/35058063/171850168-8528c587-903e-477d-b539-8201c1fdca99.png)
 - ![image](https://user-images.githubusercontent.com/35058063/171850563-fbbd8b91-bdff-452f-a9c6-648f41caa1fc.png) ![image](https://user-images.githubusercontent.com/35058063/171850588-08773777-6c4c-4081-a04c-4e42a16eebfd.png) 
 - ![image](https://user-images.githubusercontent.com/35058063/171850668-2bb2de23-6cfb-43b2-8e08-0bd1ea12f53a.png)
-  - small lambda : 각 상품 i, 기준(train data-label data) k에 대한 특징 중요도 j를 나타내고 이를 병합해 large lambda(j,k)를 도출할 수 있고 투자 상품 영역 전반에 걸쳐 중요할 수록 기저 현상(theoritical mechanism)일 가능성이 높다.
+  - **small lambda** : 각 상품 i, 기준(train data-label data) k에 대한 특징 중요도 j를 나타내고 이를 병합해 **large lambda(j,k)** 를 도출할 수 있고 투자 상품 영역 전반에 걸쳐 중요할 수록 **기저 현상(theoritical mechanism)** 일 가능성이 높다.
   - 병렬적으로 계산이 가능하고 각 상품 별로 특징 순위가 바뀔 수 있으나 이를 평균화하는 방식으로 사용할 수 있다. 다만, 상품에 대해 평균화 하는 방식은 결합효과를 일부 놓치게 된다.
 ## Stacked
 - ![image](https://user-images.githubusercontent.com/35058063/171851505-4b17eaa5-2976-4e59-b16f-e0ba9a738354.png)
-  - 서로 다른 상품을 하나의 dataset으로 stacking 하는 방식이고 이땐 X'는 standardized on a rolling trailing window여야 한다.
+  - 서로 다른 상품을 하나의 dataset으로 stacking 하는 방식이고 이땐 X'는 **standardized on a rolling trailing window** 여야 한다.
     - X가 IID 하면 X'도 IID
-  - Parallelized version에 비해 훨씬 대규모 데이터셋에 적합화 되고, 중요도를 계산하는 과정은 간단해진다. 
+  - **Parallelized version** 에 비해 훨씬 대규모 데이터셋에 적합화 되고, 중요도를 계산하는 과정은 간단해진다. 
   - 이상 값과 과적합에 의한 편향이 적다.
   - 결합효과를 놓치지 않게 된다.
-  - Stacking은 데이터가 많아질수록 엄청난 메모리와 자원을 소모한다. 그러므로 HPC(High Performance Computing)이 매우 중요해짐
+  - Stacking은 데이터가 많아질수록 엄청난 메모리와 자원을 소모한다. 그러므로 **HPC(High Performance Computing)** 이 매우 중요해짐
 
 - Feautre Importance를 계산할 때의 두 가지 방식
 # Application to Quant System
