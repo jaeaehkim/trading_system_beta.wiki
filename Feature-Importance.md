@@ -34,13 +34,66 @@
   - Question) Split하는 Feature의 Order에 따라 Importance 계산 값이 달라질 것 같은데 DecisionTree model은 어떤 식으로 해결하는가? 
     - 추측) 첫 node 마다 impurity를 가장 낮게 해주는 주요 feature부터 계산하는 식으로 ordering을 진행할 것으로 예상
 ### MDI 특징
-- Random Forest, Decision-Tree 모델에 특화되어 있어 Feature Importance 계산 시에 model dependency가 존재 (Tree 기반 아닌 모델에서 사용 X)
+- Random Forest, Decision-Tree 모델에 특화되어 있어 Feature Importance 계산 시에 model dependency가 존재. (Tree 기반 아닌 모델에서 사용 X) [Louppe, 2013](https://proceedings.neurips.cc/paper/2013/file/e3796ae838835da0b6f6ea37bcf8bcb7-Paper.pdf)
+   - **Model Specific**
 - 특정 Feature에 Bias를 갖을 수 있어서 다른 특징을 무시하는 Mask Effect 발생할 수 있음. [Storbl, 2007](https://pubmed.ncbi.nlm.nih.gov/17254353/)
-- 표본 내 성능 검증이므로 예측력이 없는 Feature도 중요도를 갖는 것처럼 나온다
+- 표본 내 성능 검증이므로 예측력이 없는 Feature도 중요도를 갖는 것처럼 나옴.
 - 중요도는 0~1의 값을 갖는 수학적으로 좋은 특성을 지님.
-- 대체효과에 의해서 동일한 두 가지 특징이 있는 경우 실질 중요도 보다 절반으로 감소된다. 
+- 대체효과에 의해서 동일한 두 가지 특징이 있는 경우 실질 중요도 보다 절반으로 감소됨.
 
+```python
+def featImpMDI(fit, featNames):
+    # feat importance based on IS mean impurity reduction
+    df0 = {i: tree.feature_importances_ for i, tree in enumerate(fit.estimators_)}
+    df0 = pd.DataFrame.from_dict(df0, orient='index')
+    df0.columns = featNames
+    df0 = df0.replace(0, np.nan) # because max_features = 1
+    imp = pd.concat({'mean': df0.mean(), 'std': df0.std() * df0.shape[0] ** -0.5}, axis=1)
+    imp /= imp['mean'].sum()
+    return 
+```
 ## Mean Decrease Accuracy
+### MDA에 대한 설명
+- Permutation Feature Importance 
+### MDA 특징
+```python
+def featImpMDA(clf, X, y, cv, sample_weight, t1, pctEmbargo, scoring='neg_log_loss'):
+    # feat importance based on OOS score reduction
+    if scoring not in ['neg_log_loss', 'accuracy']:
+        raise ValueError('wrong scoring method')
+    from sklearn.metrics import log_loss, accuracy_score
+    cvGen = PurgedKFold(n_splits=cv, t1=t1, pctEmbargo=pctEmbargo)
+    scr0, scr1 = pd.Series(), pd.DataFrame(columns=X.columns)
+    for i, (train, test) in enumerate(cvGen.split(X=X)):
+        X0, y0, w0 = X.iloc[train, :], y.iloc[train], sample_weight.iloc[train]
+        X1, y1, w1 = X.iloc[test, :], y.iloc[test], sample_weight.iloc[test]
+        fit = clf.fit(X=X0, y=y0, sample_weight=w0.values)
+        if scoring == 'neg_log_loss':
+            prob = fit.predict_proba(X1)
+            scr0.loc[i] = -log_loss(y1, prob, sample_weight=w1.values, labels=clf.classes_)
+        else:
+            pred = fit.predict(X1)
+            scr0.loc[i] = accuracy_score(y1, pred, sample_weight=w1.values)
+        
+        for j in X.columns:
+            X1_ = X1.copy(deep=True)
+            np.random.shuffle(X1_[j].values) # permutation of a single column
+            if scoring == 'neg_log_loss':
+                prob = fit.predict_proba(X1_)
+                scr1.loc[i, j] = -log_loss(y1, prob, sample_weight=w1.values, labels=clf.classes_)
+            else:
+                pred = fit.predict(X1_)
+                scr1.loc[i, j] = accuracy_score(y1, pred, sample_weight=w1.values)
+    
+    imp = (-scr1).add(scr0, axis=0)
+    if scoring == 'neg_log_loss':
+        imp = imp / -scr1
+    else:
+        imp = imp / (1.0 - scr1)
+    
+    imp = pd.concat({'mean': imp.mean(), 'std': imp.std() * imp.shape[0] ** -0.5}, axis=1)
+    return imp, scr0.mean()
+```
 # Feature Importance without Substitution Effects
 ## Single Feature Importance
 ## Orthogonal Features
