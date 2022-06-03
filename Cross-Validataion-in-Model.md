@@ -23,16 +23,36 @@
 
 # A Solution : Purged K-Fold CV
 ![image](https://user-images.githubusercontent.com/35058063/171596900-820498f3-c8cc-4a3f-8388-85276590b3ff.png)
-- Purging : Train/Test 데이터의 'Label'이 중첩된 경우의 Observation을 모두 제거하는 것
-- Embargo : 
+- **Purging(Delete Overlap)** : Train/Test 데이터의 'Label'이 중첩된 경우의 Observation을 모두 제거하는 것 > 이 부분은 Labeling으로 인한 중첩 요소 일괄적으로 제거
+- **Embargo** : Purging을 하고 나서 부가적인 작업으로 이는 시계열 상관성 정보가 남아있게 되는 경우가 있어서 시계열 흐름 상 테스트 직후의 부분에 대해 일정 구간 보수적으로 삭제하는 행위 > 좀더 진보적으론 어디까지를 흘렀는지를 미세하게 체크해서 할 수도 있을듯.
 ## Purging the Trainig Set
-![image](https://user-images.githubusercontent.com/35058063/171596126-6bad9cf6-568c-4b85-840b-d9deaf762edd.png)
-![image](https://user-images.githubusercontent.com/35058063/171596421-8c1ba137-259d-4443-a39d-8c611d5036fa.png)
-![image](https://user-images.githubusercontent.com/35058063/171596448-b2d93672-f347-4972-9bf4-c00f7dd71f5b.png)
-
+- ![image](https://user-images.githubusercontent.com/35058063/171596126-6bad9cf6-568c-4b85-840b-d9deaf762edd.png) ![image](https://user-images.githubusercontent.com/35058063/171596421-8c1ba137-259d-4443-a39d-8c611d5036fa.png)
+  - 결국 목적은 **Information Set I(Train),J(Test)간의 교집합을 없애는 것**이고
+- ![image](https://user-images.githubusercontent.com/35058063/171596448-b2d93672-f347-4972-9bf4-c00f7dd71f5b.png)
+  - I,J가 겹치는 구간은 [Triple Barrier 참고](https://github.com/jaeaehkim/trading_system_beta/wiki/Labeling)를 통해 위의 3가지 경우가 존재함
+```python
+def getTrainTimes(t1, testTimes):
+    trn = t1.copy(deep=True)
+    for i, j in testTimes.iteritems():
+        df0 = trn[(i <= trn.index) & (trn.index <= j)].index  # Train starts within test
+        df1 = trn[(i <= trn) & (trn <= j)].index  # Train ends within test
+        df2 = trn[(trn.index <= i) & (j <= trn)].index  # Train envelops test
+        trn = trn.drop(df0.union(df1).union(df2))
+    return trn
+```
 ## Embargo
-![image](https://user-images.githubusercontent.com/35058063/171596997-79c04615-ebef-4ea0-b008-02280a706703.png)
-
+- ![image](https://user-images.githubusercontent.com/35058063/171596997-79c04615-ebef-4ea0-b008-02280a706703.png)
+  - Purge로 누수 방지 못한 경우에 사용하고 **시계열 흐름의 정보가 누출**된 경우만 제거하는 것이므로 **Train - (1) - Test - (2) - Train**일 때 (2)에 해당하는 구간에만 적용함. 구간의 길이는 임의로 정해진다. 대략적으론 작은 값 0.01T 정도로 매우 충분하다고 함.
+```python
+def getEmbargoTimes(times, pctEmbargo):
+    step = int(times.shape[0] * pctEmbargo)
+    if step == 0:
+        mbrg = pd.Series(times, index=times)
+    else:
+        mbrg = pd.Series(times[step:], index=times[:-step])
+        mbrg = mbrg.append(pd.Series(times[-1], index=times[-step:]))
+    return mbrg
+```
 ## The Purged K-Fold Class
 ```python
 class PurgedKFold(_BaseKFold):
@@ -61,3 +81,47 @@ class PurgedKFold(_BaseKFold):
                 train_indices = np.concatenate([train_indices, indices[maxTlIdx+mbrg:]])
             yield train_indices, test_indices
 ```
+- self.tl은 pd.Series로 index,value는 각각 Triple Barrier의 시작점과 끝점을 나타냄.
+- PurgedKFold 클래스의 split method 분석
+  - **mbrg**는 엠바고를 적용하기 위한 길이를 미리 percentage를 이용해 길이 산출
+  - **maxTlIdx**는 purging으로 **train - (1) - test - (2) - train에서 (2)**파트의 purging 부분 idx를 계산
+  - **train_indices**를 계산하는 과정에서 위의 (1) 파트의 purging을 해버린 train_indices를 산출
+  - **np.concatenate([train_indices, indices[maxTlIdx+mbrg:]])** 을 통해 (1),(2)의 purging, embargo를 적용한 최종 train indices를 산출
+
+## sklearn bug
+- Issue
+  - [Scoring functions don't know classes_ #6231](https://github.com/scikit-learn/scikit-learn/issues/6231)
+    - numpy 배열 구현으로 인해 class 알지 못하는 이슈인데 이는 부분적으로 해결된 것으로 보이고 계속 진행 중
+  - [BUG: cross_val_score fails with scoring='neg_log_loss' when not all labels are predicted #9144](https://github.com/scikit-learn/scikit-learn/issues/9144)
+    - from sklearn.model_selection import cross_val_score 의 cross_val_score는 scoring에 neg_log_loss를 전달하지 못하는 이슈가 있었지만 현재는 고쳐짐.
+    - [sklearn.model_selection.cross_val_score](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.cross_val_score.html)
+    - [sklearn.model_selection.cross_validate](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.cross_validate.html#sklearn.model_selection.cross_validate)
+    - [scoring-parameter](https://scikit-learn.org/stable/modules/model_evaluation.html#scoring-parameter)
+
+```python
+def cvScore(clf, X, y, sample_weight=None, scoring='neg_log_loss', t1=None, cv=None, cvGen=None, pctEmbargo=None):
+    if scoring not in ['neg_log_loss', 'accuracy']:
+        raise Exception('Wrong scoring method')
+    if cvGen is None:
+        cvGen = PurgedKFold(n_splits=cv, t1=t1, pctEmbargo=pctEmbargo)
+    if sample_weight is None:
+        sample_weight = np.ones(len(X))
+
+    score = []
+    for train, test in cvGen.split(X=X):
+        fit = clf.fit(
+            X=X.iloc[train, :], y=y.iloc[train],
+            sample_weight=sample_weight[train]
+        )
+        if scoring == 'neg_log_loss':
+            prob = fit.predict_proba(X.iloc[test, :])
+            score_ = -log_loss(y.iloc[test], prob, sample_weight=sample_weight[test], labels=clf.classes_)
+        else:
+            pred = fit.predict(X.iloc[test, :])
+            score_ = accuracy_score(y.iloc[test], pred, sample_weight=sample_weight[test])
+        score.append(score_)
+    return np.array(score)
+```
+- 코드 설명
+  - clf.fit을 통해 따로 모델을 만들고 scoring input에 따라 predict/predict_proba와 metric function인 log_loss, accuracy_score를 활용하여 score를 따로 계산
+  - model을 검증할 때 주로 쓰므로 feature importance 쪽 모듈과 연계
