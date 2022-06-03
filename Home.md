@@ -49,16 +49,18 @@
 #### Useful Financial Features
 17. Understanding Strategy Risk
 18. Backtesting on Syntehtic Data
+#### High-Performance Computing Recipes
+19. Multiprocessing and Vectorization
 #### Others
-19. [Machine Learning]
-20. [Deep Learning]
-21. [Reinforcement Learning](https://github.com/jaeaehkim/trading_system_beta/wiki/Reinforcement-Learning)
-22. [CS : Data Structure]
-23. [CS : Algorithm]
-24. [Linear Algebra]
-25. [Calculas]
-26. [Convex Optimization]
-27. [Probability Theroy]
+20. [Machine Learning]
+21. [Deep Learning]
+22. [Reinforcement Learning](https://github.com/jaeaehkim/trading_system_beta/wiki/Reinforcement-Learning)
+23. [CS : Data Structure]
+24. [CS : Algorithm]
+25. [Linear Algebra]
+26. [Calculas]
+27. [Convex Optimization]
+28. [Probability Theroy]
 
 <div align="center">
     <br>
