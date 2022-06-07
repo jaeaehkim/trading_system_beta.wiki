@@ -50,7 +50,7 @@ def clfHyperFit(feat, lbl, t1, pipe_clf, param_grid, cv=3, bagging=[0, None, 1.0
   - 예를 들면, SVM 모델의 경우 Hyper Parameter C의 경우 0.01 ~ 1의 증가와 1 ~ 100의 증가가 비슷하게 나타나므로(로그적) 단위 별로 균등하게 뽑는 것은 비효율적이어서 이런 부분을 log 함수를 활용해서 Hyper Parameter를 tuning을 더 빠른 속도로 진행할 수 있다.
 # Scoring and Hyper Parameter Tuning
 - ![image](https://user-images.githubusercontent.com/35058063/172287265-9114856f-112a-4724-9084-19aaf6255eb1.png)
-  - accuracy는 **높은 확률로 잘못된 매수 예측 한 경우" vs "낮은 확률로 잘못된 매수 예측 한 경우"를 동일하게 취급
+  - accuracy는 **높은 확률로 잘못된 매수 예측 한 경우"** vs **"낮은 확률로 잘못된 매수 예측 한 경우"** 를 동일하게 취급
   - 투자 전략이 궁극적으로 돈을 벌기 위해서는 높은 확률로 예측한 경우를 좀 더 중요하게 학습해야 한다. 
      - neg log loss의 경우는 p_(n,k)에 레이블 k에 대한 n번째 예측 확률이고 이것이 식에 반영되어 있다. 확률의 크기는 '포지션 크기'와 연관되어 있다.
      - y_(n,k)는 레이블 1,-1의 관점에서 '방향성'의 의미가 들어가 있고 이전에 [Cross-Validataion-in-Model](https://github.com/jaeaehkim/trading_system_beta/wiki/Cross-Validataion-in-Model)에 cv score function을 통해 sample weight를 주고 있으므로 '수익률 크기'에 대한 요소도 학습 목표에 들어가게 된다
