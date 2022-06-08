@@ -41,6 +41,7 @@ Concurrent Label처럼 barrier를 치기 전까지는 vector에 유지 기간 �
      - x labeling outcome이 1,-1과 밖에 없는 경우의 **통계량(test static)** 은 다음과 같이 정의할 수 있고 Z는 **표준정규분포** 이다.
    - ![image](https://user-images.githubusercontent.com/35058063/172330327-029b0e40-1936-459a-aa01-3b101b2359ae.png)
      - side에 대한 예측 x값까지 반영하여 bet size를 결정하도록 다음과 같이 식으로 표현할 수 있다.
+     - 이런 mapping을 통해서 **p=0.501 과 같이 약간의 우위가 있는 경우는 bet size를 '많이' 줄이고 p=0.7과 같이 0.2 정도의 우위를 보이는 경우는 굉장히 적으므로 bet size를 '많이' 높이는 방식** 을 사용하게 된다.
 
 
 ```python
@@ -100,4 +101,8 @@ def discreteSignal(signal0, stepSize):
     return signal1
 ```
 - 부가적인 방법
+  - stepSize로 rounding을 해서 큰 영향이 없는 Signal이 왔을 때 무시할 수도 있고 쓸데없는 거래량을 줄일 수 있음
 # Dynamic Bet Sizes and Limit Prices
+- 기본적인 원리는 Triple Barrier를 형성할 때 원래 Probability를 한 번만 예측하고 Barrier가 끝날 때까지 해당 예측을 유지한다. (다른 시그널이 들어와서 average로 인해 바뀌는 것을 제외)
+- Dynamic Bet은 Triple Barrier 구간 안에서 시장 가격 p에 따라 예측 가격 f를 tick 단위로 업데이트 하면서 f를 바탕으로 bet size를 다시 계산하고 업데이트 하는 방식
+- 해당 방법은 이론적으로는 굉장히 합리적이나 production level로 개발하기엔 매우 많은 리서치가 필요할 것으로 예상됨. 추후 연구 과제.
