@@ -58,7 +58,7 @@
 23. [CS : Data Structure]
 24. [CS : Algorithm]
 25. [Linear Algebra]
-26. [Calculas]
+26. [Calculus]
 27. [Convex Optimization]
 28. [Probability Theroy]
 
