@@ -48,10 +48,10 @@
   - CV를 Strategy Selection에 활용하면 PBO(Probability of Backtest Overfitting)을 계산할 수 있고, CV를 Backtesting에 활용하면 여러 Scenario Simulation을 할 수 있게 된다.
 - Motivation
   - 일반적으로는 여러 모델이 있고 각 모델에 대한 역사적 시뮬레이션(like Walk-Forward)을 진행했다면 시뮬레이션 결과는 **모델 개수**만큼 결과가 나오게 된다. 그렇게 되면 전체 기간에 대한 Sharpe Ratio 값도 **모델 개수**만큼 나오게 되고 이를 Ranking으로 Top N개를 뽑는 것이 일반적인 Strategy Selection 방식이다. Walk Forward로 나온 Sharpe Ratio 값을 그대로 사용하면 Overfitting에 취약하다. 
-- **CV in Strategy Selection** : Calculate PBO thorugh the CSCV(Combinatorially Symmetric Cross-Validation)
+- **CV in Strategy Selection** : Calculate PBO thorugh the CSCV(Combinatorially Symmetric Cross-Validation) ([Bailey et al, 2017a](https://deliverypdf.ssrn.com/delivery.php?ID=639031071067109075080113029077004103097015064044037086104072019113002093101011017027063025012043117004047031068015064080013120123037031086044070112065122109127106055048049073101093110124019085004002078101090008068071106089116072085122105028025008083&EXT=pdf&INDEX=TRUE))
   1. **N개 모델에 대한 Performance(Ex.Return) Series모아 행렬 M을 구성 (T X N)**
   2. ![image](https://user-images.githubusercontent.com/35058063/172558271-a6a247cb-c417-456f-829b-731ac076f283.png) ![image](https://user-images.githubusercontent.com/35058063/172558307-0a36e54e-a9b9-400d-a078-9621257cbc61.png)
-     - 행렬 M을 서로 공통 원소가 없는 동일한 차원을 갖는 짝수 S개의 부행렬로 만든다. M_s (T/S X N)
+     - 행렬 M을 서로 공통 원소가 없는 동일한 차원을 갖는 짝수 S개의 부행렬로 만든다. M_s (T/S X N) 
   3. ![image](https://user-images.githubusercontent.com/35058063/172558613-eabb9f46-7434-4501-b3c9-8b12d183eea7.png)
 ![image](https://user-images.githubusercontent.com/35058063/172561275-21e8c7b7-47fe-4355-a8ee-ef235835f4ad.png)
      - M_s의 조합으로 크기가 S/2인 C_s를 만든다 (S/2 X N) 나머지 집합은 자동으로 결정됨.
