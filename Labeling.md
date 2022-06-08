@@ -178,3 +178,6 @@ def applyPtSlonTl(price, events, ptSl, molecule):
   3. Model의 Metric과 Backtest의 Metric을 구별하는 방식으로 어느정도 Meta-Labeling 기법이 스며들어 갈 것이라고 생각. Meta-Labeling은 비용과 효용간의 Trade-off 관계에 있으므로 적당한 선에서 Decision을 내려줘야 함.
 # Qunatamental Way
 - Meta-Labeling을 확장시킨 개념이다. 결국엔 Meta-Labeling은 정량화된 것 안에서 더 세부적으로 쪼개들어가는 것을 얘기한다면, Quantamental Way는 비정량화된 모든 경험을 정량화 하는 과정을 얘기하는 것이다. 정량화는 헤지펀드가 일하는 프로세스에서 발생하는 모든 의사결정에 적용될 수 있으며 회사 내부에서 얼마나 많은 부분이 정량화 되었는지가 매우 중요한 시대가 올 것이다.
+# Application to Quant System
+- Lagbeling을 첫 barrier가 touch 하는 부분으로만 할 필요가 있을까? 
+  - barrier touch하는 것도 다양하게 한다면 다양한 모델이 만들어질 것으로 보임.
