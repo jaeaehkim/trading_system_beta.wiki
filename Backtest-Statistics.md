@@ -25,19 +25,31 @@
   - 전략의 수익률과 기저 투자 상품 수익률과의 상관관계. 양,음으로 너무 크게 나오는 경우는 해당 상품을 홀딩하는 것과 다름 없기에.
 # Performance
 - **PnL**
+  - Backtesting에서 전체에 발생한 달러 총액. 최종 포지션이 남아있는 경우는 그것의 현금화 비용을 포함한다. '수익률 기반 시뮬레이션'이 아닌 '금액 기반 시뮬레이션'을 진행해야 디테일하게 계산할 수 있음.
 - **PnL from Long Positions**
+  - PnL 달러 중에서 오직 매수 포지션으로만 발생한 비중. Long-Short bias를 평가할 때 유용.
 - **Annualized Rate of Return**
+  - 총 수익률의 시간-가중 연환산 평균 비율로 배당, 쿠폰, 비용을 포함.
 - **Hit Ratio**
+  - 양의 수익 결과를 낸 베팅의 비중
 - **Average Return from Hits**
+  - 수익을 낸 베팅의 평균 수익률
 - **Average Return from Misses**
+  - 손실을 낸 베팅의 평균 수익률
 - **Time-Weighted Rate of Return**
 - **Returns Concentration**
+  - Long으로 인한 수익률 집중도, Short, 월별 집중도 등을 계산할 수 있음
 - **Drawdown and Time under Water**
+  - 전고점 대비 낙폭을 뜻하는 drawdown sequence를 계산할 수 있고 전고점 회복 구간마다 under water 기간을 계산할 수 있음
 # Implementation Shortfall
 - **Broker Fees per Turnover**
+  - 거래한 포트폴리오에 대해 브로커에게 지급하는 비용. 거래소만 쓰는 경우엔 거래소 수수료.
 - **Average Slippage per Turnover**
+  - execution으로 인해서 생기는 슬리피지. 주문 시간 차에 따른 슬리피지, mid-price와 fll-price간의 손실을 의미
 - **Dollar Performance per Turnover**
+  - 달러 기반 성과  / 총 포트폴리오 거래액 -> 거래 금액을 고려한 성과 지표
 - **Return on Execution Costs**
+  - 달러 기반 성과 / 총 실행 비용 
 # Efficiency
 - **The Sharpe Ratio**
 - **The Probabilistic Sharpe Ratio**
