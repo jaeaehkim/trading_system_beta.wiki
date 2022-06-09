@@ -32,7 +32,8 @@
 - ![image](https://user-images.githubusercontent.com/35058063/171800362-35e7c571-26f7-42c3-81f3-94f7e32cfe91.png) ![image](https://user-images.githubusercontent.com/35058063/171800380-28041416-6c54-41e1-96b6-361b1f77121f.png)
   - 각 feature의 계산은 Node Importance를 기반으로 중요도를 나타낼 수 있고, 2번째 식은 normalize한 것이다
   - Question) Split하는 Feature의 Order에 따라 Importance 계산 값이 달라질 것 같은데 DecisionTree model은 어떤 식으로 해결하는가? 
-    - 추측) 첫 node 마다 impurity를 가장 낮게 해주는 주요 feature부터 계산하는 식으로 ordering을 진행할 것으로 예상
+    - 추측) 첫 node 마다 impurity를 가장 낮게 해주는 주요 feature부터 계산하는 식으로 ordering을 진행할 것으로 예상 
+       -A) random seed의 존재에 따라 값이 다르게 나오는 걸 보면 random으로 ordering이 진행되는 것으로 보임
 ### MDI 특징
 - Random Forest, Decision-Tree 모델에 특화되어 있어 Feature Importance 계산 시에 model dependency가 존재. (Tree 기반 아닌 모델에서 사용 X) [Louppe, 2013](https://proceedings.neurips.cc/paper/2013/file/e3796ae838835da0b6f6ea37bcf8bcb7-Paper.pdf)
    - **Model Specific**
