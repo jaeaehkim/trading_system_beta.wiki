@@ -33,8 +33,28 @@
 - 직교 성분
   - ![image](https://user-images.githubusercontent.com/35058063/173780957-abed707b-5a89-4d74-b4a1-7cd4e6c1d5ab.png)
 ## 직선의 방정식
+- ![image](https://user-images.githubusercontent.com/35058063/173788129-f5b390f2-2edd-4bf0-97a9-fd1c91c2ab3b.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173788729-46c4efcd-f415-4684-b042-14e81532cc4a.png)
+  - **직선의 방정식** : 1) 원점에서 출발한 벡터 w가 가리키는 점을 지나기 2) 벡터 w에 수직
+
+- ![image](https://user-images.githubusercontent.com/35058063/173789591-a54df1a4-8ffa-47f6-a462-868e6cf41929.png)
+  - 벡터 w에 수직인 직선의 방정식 -> w'벡터를 지난다고 가정
+  - ![image](https://user-images.githubusercontent.com/35058063/173789692-e730bf99-d2b7-444f-8d08-62e092720e64.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173789768-ff9097a7-ae36-4c95-bffe-844741e2a039.png)
+  - w0 == c|w|^2
+- ![image](https://user-images.githubusercontent.com/35058063/173790666-6ec45bb5-6306-42f7-8970-89c3dc0fe2fa.png)
+  - 직선과 원점 사이의 거리
 ### 직선과 점의 거리
+- ![image](https://user-images.githubusercontent.com/35058063/173792463-124e010b-680e-449a-9aa3-de47e5f6ecd4.png)과 직선 위에 있지 않은 점 x'의 거리
+  - ![image](https://user-images.githubusercontent.com/35058063/173792545-dccd9965-7327-463c-a80e-2ca2c9db8677.png)
+    - 벡터 w에 대한 벡터 x'의 투영 성분의 길이
+  - ![image](https://user-images.githubusercontent.com/35058063/173792644-ee6e098a-82d4-4461-842a-982cf31a5166.png)
+    - 직선과 점 x'의 거리는 위의 거리에서 |w|를 밴 것
+  - ![image](https://user-images.githubusercontent.com/35058063/173793047-411090a3-f04c-4e5b-87a5-867a2082762f.png) ![image](https://user-images.githubusercontent.com/35058063/173792885-5bd8521d-e38d-4757-99dd-65424b46062d.png)
+    - 직선과 점 사이의 거리, w0 = |w|^2
+
+
 # 좌표 변환
-# 고윳값 분해
-# 특잇값 분해
-# PCA
+## 선형종속과 선형독립
+## 선형독립과 선형 연립방정식
+## 선형종속의 경우
