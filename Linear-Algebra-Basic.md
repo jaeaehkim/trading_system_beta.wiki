@@ -181,3 +181,75 @@
 <div align="center">
     <br>
 </div>
+
+# 선형 연립방정식과 역행렬
+## 역행렬
+### 역행렬 기본
+- ![image](https://user-images.githubusercontent.com/35058063/173764021-5d90563b-7257-4348-a0d9-b48165d479ea.png)
+  - 위의 식을 만족하는 정방행렬 A는 inverse of A가 존재한다. 
+  - 역행렬이 존재하는 행렬을 **가역행렬(invertible matrix)**, **정칙행렬(regular matrix)**, **비특이행렬(non-singular matrix)**라고 부른다.
+  - 역행렬이 존재하지 않는 행렬을 **비가역행렬(non-invertible matrix)**, **특이행렬(singular matrix)**, **퇴화행렬(degenerate matrix)**라고 부른다
+### 역행렬 성질
+- ![image](https://user-images.githubusercontent.com/35058063/173764651-5886aa0d-c893-414f-a0b5-aef2e7cbaff4.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173765089-7ea7d711-3e1b-43ed-9f8c-64e2860eebae.png)
+
+### 역행렬 계산
+- ![image](https://user-images.githubusercontent.com/35058063/173765123-9ec2d622-a50e-4379-90e0-2138aca462fe.png)
+  -  행렬 C는 여인수 행렬(matrix of cofactors)라고 부르며, 전치행렬 C(T) (adjoint matrix)라고 부르며 adj(A)라고 표기하기도 한다.
+  - det(A) != 0일 때만 역행렬이 존재한다.
+### 역행렬 정리
+- 셔먼-모리슨(Sherman-Morrison) 공식
+  - ![image](https://user-images.githubusercontent.com/35058063/173765473-2bc349be-697c-48e1-a51c-a644401eb0bf.png)
+    - 정방행렬 A, 벡터 u,v
+- 우드베리(Woodbury) 공식
+  - ![image](https://user-images.githubusercontent.com/35058063/173765594-cda08da4-7d9d-44de-b30b-2ef286f923cc.png)
+     - 정방행렬 A, 적절한 크기 행렬의 U,V,C
+- 분할 행렬의 역행렬
+  - ![image](https://user-images.githubusercontent.com/35058063/173765705-3cd4fcce-75b9-4fa2-9799-75a14c90eb7a.png)
+     - ![image](https://user-images.githubusercontent.com/35058063/173765748-aa3b766a-9483-419e-a1c0-09fd6254ace8.png)
+
+
+## 선형 연립방정식
+### 선형 연립방정식의 표현
+- ![image](https://user-images.githubusercontent.com/35058063/173766113-e42c7b4b-802b-46cd-b74c-0313299e34ac.png)
+  -  x : M개의 미지수, N개의 선형 연립방정식, a,b는 방정식의 계수
+- ![image](https://user-images.githubusercontent.com/35058063/173766155-f4ee426a-12f4-47bf-9a8b-89880d42d2b0.png)
+  - 행렬의 곱과 벡터를 활용해 표현
+- ![image](https://user-images.githubusercontent.com/35058063/173766188-b762e9f8-91a9-43e2-b22e-c8728ae7f963.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/173766221-63e93e7f-d6fc-4cf3-9dca-d719f7014528.png)
+
+### 선형 연립방정식의 해
+- ![image](https://user-images.githubusercontent.com/35058063/173768620-ccf46895-69b9-4bd0-8985-f9bbb59e9740.png)
+  - 행렬 A의 역행렬이 존재한다는 가정 하에서 위와 같이 구할 수 있음.
+
+### 선형 연립방정식과 선형 예측 모형
+- ![image](https://user-images.githubusercontent.com/35058063/173768807-46baeb58-7c8f-4318-a514-28de83bd4b73.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173768822-fb80ba0c-769c-427a-a780-1aa8d553fbc5.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173768837-94c3d993-baec-4533-b858-ce47448247f9.png)
+  - 선형 예측 모형의 가중치 벡터를 구하는 문제를 푸는 경우에 Train Data x와 label y를 알고 있을 때 weight vector를 구할 수 있다.
+  - weight vector를 아는 상태에선 Feature X가 주어진다면 y를 예측할 수 있다.
+- **미지수의 수와 방정식의 수 Issue**
+  - 미지수의 수(N) == 방정식의 수(M)
+     - 위에서 다룬 것과 동일
+  - 미지수의 수(N) > 방정식의 수(M)
+     - 방정식 M개를 만족하는 해가 무한히 많다.
+  - 미지수의 수(N) < 방정식의 수(M)
+     - 방정식 M개를 모두 만족하는 해는 존재하지 않는다.
+
+### 최소자승문제
+- 해가 존재하지 않는 경우에 선형 예측 모형은 답을 어떻게 구할까?
+  - 정확한 값을 구하는 것이 아닌 **근사 값**을 구하자
+    - 정확한 값을 구하다 보니 만족하는 방정식과 만족하지 않는 방정식이 나오게 된다.
+    - 모든 방정식의 좌변과 우변의 차이를 최소화하는 문제로 변형 : error vector의 norm을 최소화
+- Solution
+ - ![image](https://user-images.githubusercontent.com/35058063/173770536-4cc56fef-9fe8-4239-b515-1faf1d8b8346.png)
+ - ![image](https://user-images.githubusercontent.com/35058063/173770562-9e3fe343-0166-4219-941d-34781ca66a2d.png)
+ - ![image](https://user-images.githubusercontent.com/35058063/173770640-09a92c5e-99a8-4f93-b07b-5d4c655ef03f.png)
+- Flow
+  - ![image](https://user-images.githubusercontent.com/35058063/173771411-b0a7665d-77ab-4ff5-8e24-01ce0db2b807.png)
+     - 같다고 가정 후 계산
+  - ![image](https://user-images.githubusercontent.com/35058063/173771425-28ae02f2-e746-4f64-b50f-198feb9401c4.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/173771436-8547c5fe-7142-452f-9c70-9cd6d1066578.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/173771458-cc6e7606-5828-496a-8236-a5cbb3b9f512.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/173771526-80eacccb-29ab-4c47-bd9e-81f25f3e9c03.png)
+    - 디테일한 부분은 행렬의 미분과 최적화를 활용
