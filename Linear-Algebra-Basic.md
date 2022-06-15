@@ -36,5 +36,33 @@
 </div>
 
 # 벡터/행렬 연산
-## 벡터/행렬 덧셈 & 뺄셈
+## 벡터/행렬 덧셈 & 뺄셈 & 곱셈
 - 요소별(element-wise) 연산
+  - ![image](https://user-images.githubusercontent.com/35058063/173728890-66aa152e-000c-403c-9d81-68ab43544bbf.png)
+     - ![image](https://user-images.githubusercontent.com/35058063/173728919-35dab9f6-0be7-4c79-9f86-6cce9614f2e4.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/173728952-7d41025a-cbc2-43f0-aae4-4f36443b51da.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/173728967-3624d132-9154-4965-91d8-6b30d3d8df20.png)
+
+## 브로드캐스팅(broadcasting)
+- 1-vector를 활용해 스칼라를 벡터로 변환한 연산을 자동으로 수행하는 것
+  - ![image](https://user-images.githubusercontent.com/35058063/173729071-c5cc2bcd-20a2-45c9-9524-0111c53e8dc1.png)
+
+## 선형조합(linear combination)
+- 벡터/행렬에 스칼라 값을 곱한 후 더하거나 뺀 것을 의미. 선형조합을 해도 크기는 변하지 않음.
+  - ![image](https://user-images.githubusercontent.com/35058063/173729526-0b86bd9c-678d-44ab-ad8e-4bed778f90a2.png)
+
+## 벡터와 벡터의 곱셈 : 내적(inner product / dot product)
+- ![image](https://user-images.githubusercontent.com/35058063/173729599-c2141b64-845a-4446-aa10-06d385736e5d.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173729961-08f5d307-4c64-4d65-916b-5090894b3ae2.png)
+  - 조건 1 : 벡터의 차원(길이)이 동일해야 함.
+  - 조건 2 : 벡터가 전자는 행 벡터, 후자는 열 벡터여야 함.
+
+## 가중합(weighted sum)
+- ![image](https://user-images.githubusercontent.com/35058063/173730096-43a3977a-5432-4236-a554-d09a274c1fe8.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/173730150-0d328a55-f40a-4e87-a932-568a8102564b.png)
+    - w = weight vector , x = data vector
+
+## 유사도(similarity): 코사인 유사도
+- ![image](https://user-images.githubusercontent.com/35058063/173730330-e5dd54d6-11f9-436d-a89f-82c2f888cc3e.png)
+  - A,B vector
+
