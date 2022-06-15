@@ -57,7 +57,7 @@
 22. [Reinforcement Learning](https://github.com/jaeaehkim/trading_system_beta/wiki/Reinforcement-Learning)
 23. [CS : Data Structure]
 24. [CS : Algorithm]
-25. [Linear Algebra]
+25. [Linear Algebra](https://github.com/jaeaehkim/trading_system_beta/wiki/Linear-Algebra)
 26. [Calculus]
 27. [Convex Optimization]
 28. [Probability Theroy]
