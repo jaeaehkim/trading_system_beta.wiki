@@ -38,12 +38,36 @@
   - ![image](https://user-images.githubusercontent.com/35058063/174006497-aa57226b-4deb-431b-8f41-56e31accfd5c.png)
 - **실수인 대칭행렬은 항상 대각화 가능하다.**
 ### 랭크-1 행렬의 합으로 분해
-![image](https://user-images.githubusercontent.com/35058063/174006637-5fdfda7d-d1be-4b24-be5d-db4830399817.png)
-
+- ![image](https://user-images.githubusercontent.com/35058063/174006637-5fdfda7d-d1be-4b24-be5d-db4830399817.png)
+- ![image](https://user-images.githubusercontent.com/35058063/174008295-51166bd1-09c4-4895-8fd7-1f80267bc176.png)
+- ![image](https://user-images.githubusercontent.com/35058063/174008913-bbd94bef-e313-4617-9b77-f6b40576303d.png)
+   - 0인 고윳값 lambda가 없다면 역행렬이 존재하고 위와 같이 표현 가능
+   - [주의] 정규직교행렬의 전치행렬이 역행렬인 것과 대칭행렬은 전치행렬과 자기 자신이 같은 것을 헷갈리지 말 것.
 ### 대칭행렬의 고윳값 부호
+#### 대칭행렬이 양의 정부호(positive difinite)이면 고윳값은 모두 양수이고 역도 성립한다.
+#### 대칭행렬이 양의 준정부호(positive semidifinite)이면 고윳값은 모두 0이거나 양수다. 역도 성립한다.
+- 증명(양의 정부호 -> 고윳값 모두 양수)
+  - ![image](https://user-images.githubusercontent.com/35058063/174009268-9c7bef82-0a98-434b-b60e-f78b565e144b.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/174009329-6043248a-139c-4612-a334-c452c6e727f9.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/174009339-7cc90dc5-fd18-4909-bf95-1ddef0a91738.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/174009372-656e3e54-9af3-4a7d-8c55-5195003032b3.png)
+- 증명(고윳값 모두 양수 -> 양의 정부호)
+  - ![image](https://user-images.githubusercontent.com/35058063/174009786-ab4729aa-b9bc-4d66-9d36-c5a9b2fee923.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/174009882-9814340c-b64d-4e40-9496-88336a166a6a.png)
+    - x와 모든 v_i가 직교해야하는 상황이 존재할 수 없기 때문에 0보다 크다. 고유벡터의 집합은 N차원에서 기저벡터를 이루기 때문에.
+
 ## 분산행렬
+![image](https://user-images.githubusercontent.com/35058063/174010535-7f984b66-9b63-4beb-a672-4df8f0ab559b.png)
+
+#### [정리] 분산행렬은 양의 준정부호(positive semidefinite)이고 고윳값은 0보다 같거나 크다.
+- ![image](https://user-images.githubusercontent.com/35058063/173998502-7853812c-cd34-49d0-a87d-7000b1791119.png)
+- ![image](https://user-images.githubusercontent.com/35058063/174010597-010ed5c2-a13d-496c-9361-eea4f6fd5395.png)
 ### 분산행렬의 역행렬
-![image](https://user-images.githubusercontent.com/35058063/173998502-7853812c-cd34-49d0-a87d-7000b1791119.png)
+#### [정리] 행렬 X가 풀랭크이면 분산행렬 X^T*X의 역행렬이 존재하고 양의 정부호이다.
+- 역행렬이 존재하는 것은 정리로 수용.
+- 양의 정부호 여부
+  - ![image](https://user-images.githubusercontent.com/35058063/174011633-e20802eb-4aa8-4dcb-a12d-132a24d79617.png)
+     - Xv=u는 풀랭크이기 때문에 영벡터가 될 수 없음.
 
 
 # 특잇값 분해
