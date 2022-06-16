@@ -110,7 +110,7 @@
 #### 벡터공간의 투영
 ![image](https://user-images.githubusercontent.com/35058063/173978746-a0bc5c6b-60f4-4c82-9388-a7786b72f1c6.png)
 - M개의 N차원 기저벡터가 존재하는 경우(M<N) 
-- v1~vm을 조합하여 만든 x벡터가 있고, x벡터의 직교성분 벡터가 모든 기저벡터(v1~vm)에 직교하면 **x벡터의 평행성분은 벡터공간에 대한 투영벡터**라고 한다.
+- v1 ~ vm을 조합하여 만든 x벡터가 있고, x벡터의 직교성분 벡터가 모든 기저벡터(v1 ~ vm)에 직교하면 **x벡터의 평행성분은 벡터공간에 대한 투영벡터**라고 한다.
 #### 정규직교인 기저벡터로 이루어진 벡터공간
 ![image](https://user-images.githubusercontent.com/35058063/173978998-9e014d05-b871-4ae0-b1e4-de96f9e787c7.png)
 ![image](https://user-images.githubusercontent.com/35058063/173979101-fbbffa25-1f38-40ff-9dab-d5d7d4b6f470.png)
