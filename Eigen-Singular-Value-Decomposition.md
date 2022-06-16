@@ -71,4 +71,50 @@
 
 
 # 특잇값 분해
-# PCA
+## 특잇값과 특이벡터
+- 정방행렬은 고유분해로 고윳값과 고유벡터를 찾을 수 있음.
+- 정방행렬이 아닌 행렬은 특이분해를 활용함.
+- **특이 분해는 모든 행렬에 대해 가능하다. 즉, 어떤 행렬이 주어지더라도 아래와 같이 특이분해 할 수 있다.**
+- ![image](https://user-images.githubusercontent.com/35058063/174017332-f2414a00-7800-43b6-8622-04ac83702b61.png)
+  - NxM 크기의 행렬 A를 3개의 행렬 곱으로 나타냄
+  - ![image](https://user-images.githubusercontent.com/35058063/174017472-5eca90d2-414d-4b69-bece-dc2238f2dba4.png)
+    - 대각 성분이 양수인 대각행렬. 큰 수 부터 작은 수(singular value) 순서로 배열.
+  - ![image](https://user-images.githubusercontent.com/35058063/174017500-d266e998-bb7d-428b-bfd8-9ea83d81e229.png)
+    - N차원 정방행렬, 모든 열벡터가 **단위벡터**이고 서로 **직교**, left singular vector
+  - ![image](https://user-images.githubusercontent.com/35058063/174017518-cd688de2-ceb0-4b05-b142-0481b43d512b.png)
+    - M차원 정방행렬, 모든 열벡터가 **단위벡터**이고 서로 **직교**, right singular vector
+
+## 특잇값 분해 행렬 크기
+- 일반 N > M Case
+  - ![image](https://user-images.githubusercontent.com/35058063/174018181-32973ae6-3138-43eb-b60f-d1aa70a925fd.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/174018274-2647d046-b0c7-4c12-9aa7-b9119c0d44b7.png)
+
+- 일반 N < M Case
+  - ![image](https://user-images.githubusercontent.com/35058063/174018195-9f7ad317-2be8-4137-bfe7-f381ca1b6b91.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/174018307-6964d160-151e-4026-9a7b-2b93e06dfa9d.png)
+
+- 축소 N > M Case
+  - ![image](https://user-images.githubusercontent.com/35058063/174018467-cc539160-ce88-4cb8-9d87-30ec5d6559d3.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/174018541-54c279a4-4b90-4d3d-9d94-2070c7f195bb.png)
+
+- 축소 N < M Case
+  - ![image](https://user-images.githubusercontent.com/35058063/174018479-d97ea20e-71cd-4d8c-b652-35e5022f0c57.png)
+  - ![image](https://user-images.githubusercontent.com/35058063/174018560-3dff850c-b7f8-4e70-aa0b-e99176fa9b4a.png)
+
+## 특잇값과 특이벡터의 관계
+- ![image](https://user-images.githubusercontent.com/35058063/174018763-8d3b27e0-c2bf-4558-a20a-7d8f362080cb.png)
+  - ** 행렬 V는 정규직교(orthonormal)이므로 전치행렬이 역행렬**
+  - N < M
+    - ![image](https://user-images.githubusercontent.com/35058063/174018852-22c6493e-8c01-43ce-9938-f00e38170db4.png)
+  - N > M
+    - ![image](https://user-images.githubusercontent.com/35058063/174018900-3183b317-a6ea-4de2-8e9c-d348cb194a88.png)
+- ![image](https://user-images.githubusercontent.com/35058063/174018948-f709f8ee-cf0b-42c2-acf8-31c752e37552.png)
+  - 고유분해와 비슷한 꼴
+
+## 특이분해와 고유분해의 관계
+- ![image](https://user-images.githubusercontent.com/35058063/174019442-11eb68dc-e7fe-4fd4-ad4b-0bb3b6c4fb75.png)
+  - 분산행렬은 정방행렬이므로 항상 고유분해가 됨을 특이분해를 통해서 알 수 있음
+  - N > M
+    - ![image](https://user-images.githubusercontent.com/35058063/174020611-473e6bf6-41da-47e5-83b7-cb62ed1058ef.png)
+  - N < M
+    - ![image](https://user-images.githubusercontent.com/35058063/174020641-3518e799-ae4c-4d2f-a652-4eac258fc43f.png)
