@@ -77,23 +77,50 @@
    - 2번의 general한 케이스
 
 ## 랭크(rank)
+### 개념
 - 열랭크(column rank) / 행랭크(row rank)
   - 행렬의 열/행벡터 중 독립인 최대 개수를 의미
   - [정리]에 의해 행랭크와 열랭크는 항상 동일
 - ![image](https://user-images.githubusercontent.com/35058063/173976790-9cb0b7b3-544c-4994-9a63-fc4370b3a638.png)
 
-## 풀랭크(full rank)
+### 풀랭크(full rank)
 - ![image](https://user-images.githubusercontent.com/35058063/173976895-a2977815-9b84-452c-8e9d-ae2009968035.png)
   - 선형 독립인 벡터들을 가지고 행,열을 만드는 경우
 
-## 로우-랭크 행렬
-### 랭크-1 행렬 (rank-1 matrix)
+### 로우-랭크 행렬
+#### 랭크-1 행렬 (rank-1 matrix)
 ![image](https://user-images.githubusercontent.com/35058063/173976997-3bc49688-fde0-4fc8-8e88-447ea1ec2c19.png)
 ![image](https://user-images.githubusercontent.com/35058063/173977028-1fde7589-f43f-4d6c-bde6-65bee08486f4.png)
-### 랭크-2 행렬 (rank-2 matrix)
+#### 랭크-2 행렬 (rank-2 matrix)
 ![image](https://user-images.githubusercontent.com/35058063/173977089-f22fa4e9-feff-4a19-882f-0b0a9fb593e4.png)
-### 랭크-M 행렬 (rank-M matrix)
+#### 랭크-M 행렬 (rank-M matrix)
 ![image](https://user-images.githubusercontent.com/35058063/173977318-9a87f757-489c-449c-9f84-5e6c2dcc9f12.png)
 
+### 랭크와 역행렬
+- **[정리]** : 정방행렬이 풀랭크면 역행렬이 존재한다. 역도 성립한다.
+  - 정방행렬이 풀랭크 <-> 역행렬이 존재
 
+### 벡터공간
+#### 벡터공간과 기저벡터
+- ![image](https://user-images.githubusercontent.com/35058063/173977996-445cd075-ebe2-40c4-8a5c-81640bb6b12a.png)
+  - N개의 N차원 벡터 x1~xN이 선형 독립이면 모든 N차원 벡터를 만들 수 있다.
+  - 벡터 공간(Vector Space)은 **기저벡터**의 개수로 정의된다.
+#### 벡터공간의 투영
+![image](https://user-images.githubusercontent.com/35058063/173978746-a0bc5c6b-60f4-4c82-9388-a7786b72f1c6.png)
+
+#### 정규직교인 기저벡터로 이루어진 벡터공간
+![image](https://user-images.githubusercontent.com/35058063/173978998-9e014d05-b871-4ae0-b1e4-de96f9e787c7.png)
+![image](https://user-images.githubusercontent.com/35058063/173979101-fbbffa25-1f38-40ff-9dab-d5d7d4b6f470.png)
+
+#### 표준 기저벡터
+![image](https://user-images.githubusercontent.com/35058063/173978827-bfa592bd-35f7-4bc1-887a-ea28cc2aef31.png)
+![image](https://user-images.githubusercontent.com/35058063/173978844-a352868b-87d8-46b2-8bca-62b7fd07e2f0.png)
+
+#### 좌표
+![image](https://user-images.githubusercontent.com/35058063/173978885-5a1b32de-2598-4ff6-a14e-ce9cef43217a.png)
+![image](https://user-images.githubusercontent.com/35058063/173978905-8d9608e8-eab1-4a03-8964-72f55f2395c6.png)
+![image](https://user-images.githubusercontent.com/35058063/173978956-66c50238-40ea-4861-bfb8-f923414e4159.png)
+
+#### 변환행렬
+#### 좌표변환
 
