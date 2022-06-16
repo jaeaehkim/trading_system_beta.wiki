@@ -2,5 +2,5 @@
 - [Linear Algebra Basic](https://github.com/jaeaehkim/trading_system_beta/wiki/Linear-Algebra-Basic)
 - [Linear Algebra Basic2](https://github.com/jaeaehkim/trading_system_beta/wiki/Linear-Algebra-Basic2)
 # Linear Algebra Fundamentals
-[Eigen-value Decomposition to PCA]
+- [Eigen-value Decomposition to PCA](https://github.com/jaeaehkim/trading_system_beta/wiki/Eigen-value-Decomposition-to-PCA)
 
