@@ -62,7 +62,38 @@
 ### 선형독립(linearly independent)
 - ![image](https://user-images.githubusercontent.com/35058063/173974194-8aa8db83-3435-40fa-8300-357f717d1e89.png)
   - 모든 c_i가 모두 0인 경우밖에 없다면 선형 독립
-## 선형독립과 선형 연립방정식
+## 선형 연립방정식 판단
 - ![image](https://user-images.githubusercontent.com/35058063/173974321-214fb7dc-34e5-4cbc-bd6c-c6af51bc067d.png)
+  - 행렬과 벡터의 곱, x1~xN은 열벡터 -> 벡터 간의 성형 독립/종속 여부를 판단할 수 있음
+### 선형독립 Case
+- ![image](https://user-images.githubusercontent.com/35058063/173974935-83ef7ba4-5722-4edc-8d0d-d58fff03176e.png)
+  - 위의 식을 만족하는 c 벡터가 0벡터 밖에 없다면 각 벡터 x1~xN은 선형독립
+### 선형종속 Case
+1. **X의 행의 개수보다 열의 개수가 많은 경우**
+   - 미지수의 수가 방정식의 수보다 많은 경우
+2. **x vector중 같은 값을 가지는 경우**
+   - simple한 계수 조작이 가능해짐
+3. **x_i vector가 x_j, x_k의 선형조합인 경우**
+   - 2번의 general한 케이스
 
-## 선형종속의 경우
+## 랭크(rank)
+- 열랭크(column rank) / 행랭크(row rank)
+  - 행렬의 열/행벡터 중 독립인 최대 개수를 의미
+  - [정리]에 의해 행랭크와 열랭크는 항상 동일
+- ![image](https://user-images.githubusercontent.com/35058063/173976790-9cb0b7b3-544c-4994-9a63-fc4370b3a638.png)
+
+## 풀랭크(full rank)
+- ![image](https://user-images.githubusercontent.com/35058063/173976895-a2977815-9b84-452c-8e9d-ae2009968035.png)
+  - 선형 독립인 벡터들을 가지고 행,열을 만드는 경우
+
+## 로우-랭크 행렬
+### 랭크-1 행렬 (rank-1 matrix)
+![image](https://user-images.githubusercontent.com/35058063/173976997-3bc49688-fde0-4fc8-8e88-447ea1ec2c19.png)
+![image](https://user-images.githubusercontent.com/35058063/173977028-1fde7589-f43f-4d6c-bde6-65bee08486f4.png)
+### 랭크-2 행렬 (rank-2 matrix)
+![image](https://user-images.githubusercontent.com/35058063/173977089-f22fa4e9-feff-4a19-882f-0b0a9fb593e4.png)
+### 랭크-M 행렬 (rank-M matrix)
+![image](https://user-images.githubusercontent.com/35058063/173977318-9a87f757-489c-449c-9f84-5e6c2dcc9f12.png)
+
+
+
