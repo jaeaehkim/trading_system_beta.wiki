@@ -91,11 +91,13 @@
 #### 랭크-1 행렬 (rank-1 matrix)
 ![image](https://user-images.githubusercontent.com/35058063/173976997-3bc49688-fde0-4fc8-8e88-447ea1ec2c19.png)
 ![image](https://user-images.githubusercontent.com/35058063/173977028-1fde7589-f43f-4d6c-bde6-65bee08486f4.png)
+- N차원 벡터 x를 활용하여 만들어지는 행렬, rank = 1
 #### 랭크-2 행렬 (rank-2 matrix)
 ![image](https://user-images.githubusercontent.com/35058063/173977089-f22fa4e9-feff-4a19-882f-0b0a9fb593e4.png)
+- N차원 벡터 x1,x2를 활용하여 만든 행렬, rank = 2
 #### 랭크-M 행렬 (rank-M matrix)
 ![image](https://user-images.githubusercontent.com/35058063/173977318-9a87f757-489c-449c-9f84-5e6c2dcc9f12.png)
-
+- M개의 N차원 벡터를 활용하여 rank = m
 ### 랭크와 역행렬
 - **[정리]** : 정방행렬이 풀랭크면 역행렬이 존재한다. 역도 성립한다.
   - 정방행렬이 풀랭크 <-> 역행렬이 존재
@@ -107,7 +109,8 @@
   - 벡터 공간(Vector Space)은 **기저벡터**의 개수로 정의된다.
 #### 벡터공간의 투영
 ![image](https://user-images.githubusercontent.com/35058063/173978746-a0bc5c6b-60f4-4c82-9388-a7786b72f1c6.png)
-
+- M개의 N차원 기저벡터가 존재하는 경우(M<N) 
+- v1~vm을 조합하여 만든 x벡터가 있고, x벡터의 직교성분 벡터가 모든 기저벡터(v1~vm)에 직교하면 **x벡터의 평행성분은 벡터공간에 대한 투영벡터**라고 한다.
 #### 정규직교인 기저벡터로 이루어진 벡터공간
 ![image](https://user-images.githubusercontent.com/35058063/173978998-9e014d05-b871-4ae0-b1e4-de96f9e787c7.png)
 ![image](https://user-images.githubusercontent.com/35058063/173979101-fbbffa25-1f38-40ff-9dab-d5d7d4b6f470.png)
