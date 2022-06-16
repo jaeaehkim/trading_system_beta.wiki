@@ -38,7 +38,7 @@
   - **직선의 방정식** : 1) 원점에서 출발한 벡터 w가 가리키는 점을 지나기 2) 벡터 w에 수직
 
 - ![image](https://user-images.githubusercontent.com/35058063/173789591-a54df1a4-8ffa-47f6-a462-868e6cf41929.png)
-  - 벡터 w에 수직인 직선의 방정식 -> w'벡터를 지난다고 가정
+  - **벡터 w에 수직인 직선의 방정식** -> w'벡터를 지난다고 가정 (위의 경우보다 좀 더 일반화 하는 Case)
   - ![image](https://user-images.githubusercontent.com/35058063/173789692-e730bf99-d2b7-444f-8d08-62e092720e64.png)
 - ![image](https://user-images.githubusercontent.com/35058063/173789768-ff9097a7-ae36-4c95-bffe-844741e2a039.png)
   - w0 == c|w|^2
@@ -56,5 +56,13 @@
 
 # 좌표 변환
 ## 선형종속과 선형독립
+### 선형종속(linearly dependent)
+- ![image](https://user-images.githubusercontent.com/35058063/173974144-0925bcd8-905e-4309-aa7a-a9d18c39171e.png)
+   - c_i가 모두 0인 경우를 제외하고 위의 식을 만족하는 스칼라 계수 c가 존재하면 선형종속
+### 선형독립(linearly independent)
+- ![image](https://user-images.githubusercontent.com/35058063/173974194-8aa8db83-3435-40fa-8300-357f717d1e89.png)
+  - 모든 c_i가 모두 0인 경우밖에 없다면 선형 독립
 ## 선형독립과 선형 연립방정식
+- ![image](https://user-images.githubusercontent.com/35058063/173974321-214fb7dc-34e5-4cbc-bd6c-c6af51bc067d.png)
+
 ## 선형종속의 경우
