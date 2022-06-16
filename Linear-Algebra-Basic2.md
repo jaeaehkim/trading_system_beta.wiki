@@ -112,18 +112,31 @@
 - M개의 N차원 기저벡터가 존재하는 경우(M<N) 
 - v1 ~ vm을 조합하여 만든 x벡터가 있고, x벡터의 직교성분 벡터가 모든 기저벡터(v1 ~ vm)에 직교하면 **x벡터의 평행성분은 벡터공간에 대한 투영벡터**라고 한다.
 #### 정규직교인 기저벡터로 이루어진 벡터공간
-![image](https://user-images.githubusercontent.com/35058063/173978998-9e014d05-b871-4ae0-b1e4-de96f9e787c7.png)
-![image](https://user-images.githubusercontent.com/35058063/173979101-fbbffa25-1f38-40ff-9dab-d5d7d4b6f470.png)
-
+- ![image](https://user-images.githubusercontent.com/35058063/173978998-9e014d05-b871-4ae0-b1e4-de96f9e787c7.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173979101-fbbffa25-1f38-40ff-9dab-d5d7d4b6f470.png)
+   - 투영벡터(projection vector)는 내적을 통해 스칼라 값을 계산하고 해당 기저벡터 방향으로 표현해준 것들의 합으로 나타낼 수 있다.
+   - x벡터의 Space V에 대한 모든 기저벡터와 직교하는지를 두 번째 식을 통해서 입증할 수 있다.
 #### 표준 기저벡터
 ![image](https://user-images.githubusercontent.com/35058063/173978827-bfa592bd-35f7-4bc1-887a-ea28cc2aef31.png)
 ![image](https://user-images.githubusercontent.com/35058063/173978844-a352868b-87d8-46b2-8bca-62b7fd07e2f0.png)
-
+- 기저벡터 중에서도 원소 중 하나만 값이 1이고 다른 값은 0으로 이루어진 것들을 말함.
+- 표준기저벡터를 열로 가지는 행렬은 항등행렬이 된다.
 #### 좌표
-![image](https://user-images.githubusercontent.com/35058063/173978885-5a1b32de-2598-4ff6-a14e-ce9cef43217a.png)
-![image](https://user-images.githubusercontent.com/35058063/173978905-8d9608e8-eab1-4a03-8964-72f55f2395c6.png)
-![image](https://user-images.githubusercontent.com/35058063/173978956-66c50238-40ea-4861-bfb8-f923414e4159.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173978885-5a1b32de-2598-4ff6-a14e-ce9cef43217a.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173978905-8d9608e8-eab1-4a03-8964-72f55f2395c6.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173978956-66c50238-40ea-4861-bfb8-f923414e4159.png)
+  - 좌표는 기저벡터를 선형조합하여 그 벡터를 나타내기 위한 **계수 벡터**를 의미한다.
 
 #### 변환행렬
+- ![image](https://user-images.githubusercontent.com/35058063/173993429-1c753a86-26ff-4b1e-b488-1126ae78e3dd.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173993436-f21a3574-c356-4800-8ef0-0db953245512.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173993451-6329fec1-4e0f-4875-aca3-3f3b62351663.png)
+- 기존의 기저벡터를 변환행렬을 통해 새로운 기저벡터를 생성
 #### 좌표변환
+- ![image](https://user-images.githubusercontent.com/35058063/173993494-785a89c8-46a4-41d2-b631-c8e5e9f4fbee.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173993684-a6f45ed2-ea39-478d-b8c5-389fb84ea67c.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173993721-afe110de-4df5-4e30-b312-8022c949e156.png)
+- ![image](https://user-images.githubusercontent.com/35058063/173993749-1ff6b493-b1cb-496c-bf4e-d8f883fd3bc0.png)
+   - 벡터 x의 기저벡터 {e1, e2} -> 좌표 x_e ; 새로운 기저벡터 {g1, g2} -> 좌표 x_g
+   - A의 역행렬 T를 변환행렬이라 한다.
 
