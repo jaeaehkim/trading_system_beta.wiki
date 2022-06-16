@@ -30,6 +30,10 @@
 - ![image](https://user-images.githubusercontent.com/35058063/173727624-30aea663-21b7-442e-953d-447906cd9611.png)
 ### 대칭행렬(symmetric matrix)
 - ![image](https://user-images.githubusercontent.com/35058063/173727707-c7aa28c6-6a77-4bc7-8d8c-9c081966d664.png)
+### 부분행렬(submatrix)
+- ![image](https://user-images.githubusercontent.com/35058063/174007776-3d21500f-5c6c-4306-b207-5087700a2d1b.png)
+- ![image](https://user-images.githubusercontent.com/35058063/174007946-7a457c02-af4f-4521-ad7b-b7a10d88d868.png)
+- ![image](https://user-images.githubusercontent.com/35058063/174007845-c6ae60c9-955c-47df-856e-3cb21ae3f623.png)
 
 <div align="center">
     <br>
