@@ -52,7 +52,7 @@
 #### High-Performance Computing Recipes
 19. Multiprocessing and Vectorization
 #### Others
-20. [Machine Learning]
+20. [Machine Learning](https://github.com/jaeaehkim/trading_system_beta/wiki/Machine-Learning)
 21. [Deep Learning]
 22. [Reinforcement Learning](https://github.com/jaeaehkim/trading_system_beta/wiki/Reinforcement-Learning)
 23. [CS : Data Structure]
@@ -60,7 +60,7 @@
 25. [Linear Algebra](https://github.com/jaeaehkim/trading_system_beta/wiki/Linear-Algebra)
 26. [Calculus](https://github.com/jaeaehkim/trading_system_beta/wiki/Calculus)
 27. [Optimization](https://github.com/jaeaehkim/trading_system_beta/wiki/Optimization)
-28. [Probability Theroy]
+28. [Probability and Statistics](https://github.com/jaeaehkim/trading_system_beta/wiki/Probability-and-Statistics)
 
 <div align="center">
     <br>
