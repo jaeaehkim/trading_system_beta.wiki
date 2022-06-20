@@ -58,8 +58,8 @@
 23. [CS : Data Structure]
 24. [CS : Algorithm]
 25. [Linear Algebra](https://github.com/jaeaehkim/trading_system_beta/wiki/Linear-Algebra)
-26. [Calculus]
-27. [Convex Optimization]
+26. [Calculus](https://github.com/jaeaehkim/trading_system_beta/wiki/Calculus)
+27. [Optimization](https://github.com/jaeaehkim/trading_system_beta/wiki/Optimization)
 28. [Probability Theroy]
 
 <div align="center">
