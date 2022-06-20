@@ -68,7 +68,8 @@
 
 ## From Research to Production Level
 ### Insight
-- 왜 비트코인만 트레이딩 하는 것으로 충분한가?
+-  왜 비트코인만 (Data-momentum) 트레이딩 하는 것으로 충분한가?
+-  알트코인 트레이딩의 활용 방법
 
 ### System Architecture
 1. [Architecture Overview](https://github.com/jaeaehkim/trading_system_beta/wiki/Architecture-Overview)
