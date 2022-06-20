@@ -1,0 +1,1 @@
+ref : https://en.wikipedia.org/wiki/Mathematical_optimization#Multi-modal_or_global_optimization
