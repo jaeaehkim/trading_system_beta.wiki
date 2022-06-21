@@ -68,8 +68,8 @@
 
 ## From Research to Production Level
 ### Insight
-- 트레이딩 스타일 개요
-- 왜 비트코인만 (Data-momentum) 트레이딩 하는 것으로 충분한가?
+- 트레이딩 스타일 개요 : Risk-Free & Data-Momentum Arbitrage
+- 왜 비트코인만 (Data-momentum) 트레이딩 하는 것으로 충분한가? : [거래비용을 고려한 회전율] X [선별된 Featrue로 부터 나온 확률우위]
 - 알트코인 트레이딩의 활용 방법
 - Rule-Based vs Machine Learning 시스템의 본질적 차이는 무엇인가?
 
