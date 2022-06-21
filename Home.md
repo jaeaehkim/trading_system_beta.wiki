@@ -60,7 +60,7 @@
 25. [Linear Algebra](https://github.com/jaeaehkim/trading_system_beta/wiki/Linear-Algebra)
 26. [Calculus](https://github.com/jaeaehkim/trading_system_beta/wiki/Calculus)
 27. [Optimization](https://github.com/jaeaehkim/trading_system_beta/wiki/Optimization)
-28. [Probability and Statistics](https://github.com/jaeaehkim/trading_system_beta/wiki/Probability-and-Statistics)
+28. [Probability and Statistics]
 
 <div align="center">
     <br>
@@ -74,13 +74,13 @@
 - Rule-Based vs Machine Learning 시스템의 본질적 차이는 무엇인가?
 
 ### System Architecture
-- [Architecture Overview](https://github.com/jaeaehkim/trading_system_beta/wiki/Architecture-Overview)
+- [Architecture Overview]
 #### Rule-Based System Architecture
 - [Rule-Based Simulator System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/Rule-Based-Simulator-System-Architecture)
 #### ML-Based System Architecture
-- [Simulator System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/Simulator-System-Architecture)
-- [Trader System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/Trader-System-Architecture)
-- [DB System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/DB-System-Architecture)
+- [Simulator System Architecture]
+- [Trader System Architecture]
+- [DB System Architecture]
 
 ### Reference
 1. [mlops-architecture-guide](https://neptune.ai/blog/mlops-architecture-guide)
