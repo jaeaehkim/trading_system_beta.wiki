@@ -1,6 +1,7 @@
 ![image](https://user-images.githubusercontent.com/35058063/174716731-eeccd1d0-5f60-4184-940a-f630666364f1.png)
 ![image](https://user-images.githubusercontent.com/35058063/174716756-a2fa1c06-ed01-4ab7-a77f-6bf94833079c.png)
-`├── .git
+```
+├── .git
 ├── analysis
 │   ├── engine.py
 │   ├── schema.json
@@ -52,4 +53,5 @@
 │       └── portofolio_execute
 │           ├── http-client.env.json
 │           └── portofolio_execute.http
-└── __pycache__`
+└── __pycache__
+```
