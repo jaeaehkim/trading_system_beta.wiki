@@ -71,12 +71,16 @@
 - 트레이딩 스타일 개요
 - 왜 비트코인만 (Data-momentum) 트레이딩 하는 것으로 충분한가?
 - 알트코인 트레이딩의 활용 방법
+- Rule-Based vs Machine Learning 시스템의 본질적 차이는 무엇인가?
 
 ### System Architecture
-1. [Architecture Overview](https://github.com/jaeaehkim/trading_system_beta/wiki/Architecture-Overview)
-2. [DB System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/DB-System-Architecture)
-3. [Simulator System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/Simulator-System-Architecture)
-4. [Trader System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/Trader-System-Architecture)
+- [Architecture Overview](https://github.com/jaeaehkim/trading_system_beta/wiki/Architecture-Overview)
+#### Rule-Based System Architecture
+- [Rule-Based Simulator System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/Rule-Based-Simulator-System-Architecture)
+#### ML-Based System Architecture
+- [Simulator System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/Simulator-System-Architecture)
+- [Trader System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/Trader-System-Architecture)
+- [DB System Architecture](https://github.com/jaeaehkim/trading_system_beta/wiki/DB-System-Architecture)
 
 ### Reference
 1. [mlops-architecture-guide](https://neptune.ai/blog/mlops-architecture-guide)
