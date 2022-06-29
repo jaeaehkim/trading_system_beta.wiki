@@ -37,10 +37,10 @@
 - 범함수 F의 함수 y에 대한 미분
 
 ## 최적제어
-![image](https://user-images.githubusercontent.com/35058063/176362487-a31139a6-4a63-4822-8aed-0038d2497beb.png)
-- 일반함수 : 함수 f(x)가 가장 커지도록 혹은 작아지도록 하는 x를 찾아내는 조건
-![image](https://user-images.githubusercontent.com/35058063/176362502-1dc87653-3bfa-48f8-89f1-cdf290d91a5e.png)
-- 범함수 : 범함수 F[y(x)]가 가장 커지도록 혹은 작아지도록 하는 y(x)를 찾아내는 조건
+- ![image](https://user-images.githubusercontent.com/35058063/176362487-a31139a6-4a63-4822-8aed-0038d2497beb.png)
+  - 일반함수 : 함수 f(x)가 가장 커지도록 혹은 작아지도록 하는 x를 찾아내는 조건
+- ![image](https://user-images.githubusercontent.com/35058063/176362502-1dc87653-3bfa-48f8-89f1-cdf290d91a5e.png)
+  - 범함수 : 범함수 F[y(x)]가 가장 커지도록 혹은 작아지도록 하는 y(x)를 찾아내는 조건
 
 
 Ref
