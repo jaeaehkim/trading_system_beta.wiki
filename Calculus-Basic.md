@@ -138,28 +138,60 @@
         - ![image](https://user-images.githubusercontent.com/35058063/176334147-a314f7e9-4836-43eb-b9ec-7aebdf11eecc.png)
 
 ### sympy
-```
+- symbolic 연산을 지원하는 패키지, 사람이 손으로 계산하는 방식으로 연산함
+- tensorflow, pytorch에서도 심볼릭 연산 지원
+```python
 import sympy
 sympy.init_printing(use_latex='mathjax')
 x = sympy.symbols('x')
+
 # ex1
 f = x * sympy.exp(x)
 sympy.diff(f)
 print(f)
+
 # ex2
 sympy.simplify(sympy.diff(f))
 print(f)
+
 # ex3
 x, y = sympy.symbols('x y')
 f = x ** 2 + 4 * x * y + 4 * y ** 2
 print(f)
+
 # ex4
 x, y = sympy.symbols('x y')
 f = x ** 2 + 4 * x * y + 4 * y ** 2
 print(f)
+
 # ex5
 x, mu, sigma = sympy.symbols('x mu sigma')
 f = sympy.exp((x - mu) ** 2 / sigma ** 2)
 print(f)
 ```
 # Integration
+## 부정적분 (indefinite integral)
+### 기본형
+![image](https://user-images.githubusercontent.com/35058063/176334786-cb719f80-96d5-467e-be16-f96157c2bf23.png)
+- 부정적분 = 미분의 반대 (anti-derivative) , 미분 되기 전의 원래의 함수를 찾는 과정
+### 편미분의 부정적분
+![image](https://user-images.githubusercontent.com/35058063/176335977-7e5680ee-404f-4daf-937c-361a3e57b414.png)
+![image](https://user-images.githubusercontent.com/35058063/176335989-c0742409-210c-4621-8ca6-08241b916336.png)
+### 다차 도함수와 다중적분
+![image](https://user-images.githubusercontent.com/35058063/176336718-23b3b695-98eb-4bba-aa51-b3822848dd8c.png)
+![image](https://user-images.githubusercontent.com/35058063/176336731-d6f891f1-5e43-4d5f-b078-35b8b727fae7.png)
+
+## 정적분 (definite integral)
+![image](https://user-images.githubusercontent.com/35058063/176336802-b0619f05-3895-4f38-8c05-e543a918190e.png)
+![image](https://user-images.githubusercontent.com/35058063/176336955-1728674c-ee52-47d6-81e7-69c348b1dc80.png)
+- 독립변수 x가 어떤 구간 [a,b] 사이에 있을 때 그 구간에서 f(x)의 값과 x축의 면적을 구하는 행위 (integration)
+![image](https://user-images.githubusercontent.com/35058063/176336849-be9d0c7c-5436-479b-a0e2-e4c9a155c877.png)
+- 부정적분 F(x)를 활용하여 미분과의 연관성을 만들어 내는 **미적분학의 기본 정리(Fundamental Theorem of Calculus)**
+- 계산 방법
+  - 미적분학의 기본 정리를 사용하여 푸는 방법
+  - 원래 함수의 면적 부분을 잘게 쪼개어 근사하게 구하는 수치적분 방법
+### 다변수 정적분
+![image](https://user-images.githubusercontent.com/35058063/176337235-b4627b90-90d0-4962-a291-dc8fdba41969.png)
+### 다변수 단일 정적분
+![image](https://user-images.githubusercontent.com/35058063/176337301-094d637c-21a7-4643-b708-b336ce69e94c.png)
+
