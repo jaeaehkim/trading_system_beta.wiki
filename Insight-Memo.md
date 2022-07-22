@@ -11,7 +11,7 @@
 - mlops architecture 설계 : https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning?hl=ko
 - Feature Idea
    - ohlcv, option, spot-futures, microstructure data
-   - spreadistic
+   - spreadistic : ex) yield spread
      - BTC-ETH
      - USDC+USDT weight
    - frame : common things vs individual things
