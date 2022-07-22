@@ -9,3 +9,9 @@
    - transaction fee / issance로 비교 : https://xangle.io/research/62bd080e534a07d0b2ffb6aa
 - Rule-Based vs Machine Learning 시스템의 본질적 차이는 무엇인가?
 - mlops architecture 설계 : https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning?hl=ko
+- Feature Idea
+   - ohlcv, option, spot-futures, microstructure data
+   - spreadistic
+     - BTC-ETH
+     - USDC+USDT weight
+   - frame : common things vs individual things
