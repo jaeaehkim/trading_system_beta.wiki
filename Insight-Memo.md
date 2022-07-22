@@ -10,8 +10,21 @@
 - Rule-Based vs Machine Learning 시스템의 본질적 차이는 무엇인가?
 - mlops architecture 설계 : https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning?hl=ko
 - Feature Idea
-   - ohlcv, option, spot-futures, microstructure data
+   - frame : common things vs individual things
+      - log preprocessing : 자연물은 log로 가공
+   - ohlcv, option, spot-futures, microstructure data (trade data grouping)
+   - crypto fundamental
+     - onchain data
+     - cryptoistic financial statement
+     - supply/demand bitcoin 
+       - stock to flow model
+     - hashrate
+       - hash ribbon
    - spreadistic : ex) yield spread
      - BTC-ETH
      - USDC+USDT weight
-   - frame : common things vs individual things
+
+
+
+
+
