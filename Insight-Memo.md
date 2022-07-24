@@ -23,7 +23,8 @@
    - spreadistic : ex) yield spread
      - BTC-ETH
      - USDC+USDT weight
-
+     - spot-futures
+     - funding fee
 
 
 
