@@ -49,6 +49,7 @@
    - https://medium.com/distributed-computing-with-ray/ray-mlflow-taking-distributed-machine-learning-applications-to-production-103f5505cb88
    - https://zzsza.github.io/mlops/2021/01/03/python-ray/
    - https://zzsza.github.io/mlops/2019/01/16/mlflow-basic/
+   - https://www.youtube.com/watch?v=H-4ZIfOJDaw
 - Async
   - https://www.youtube.com/watch?v=zAvWv_Wi0z0&list=TLPQMjgwNzIwMjI19aJ1ZCV9rw&index=1
   - https://wikidocs.net/115650
@@ -56,3 +57,5 @@
 - python socket
   - https://chichi-story.tistory.com/19?category=884466
   - https://wikidocs.net/115648
+- django
+  - https://bingbingba.tistory.com/2
