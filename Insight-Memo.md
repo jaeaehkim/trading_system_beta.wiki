@@ -16,6 +16,8 @@
      - Model Factory
         - Feature Importance
    - tech architecture
+     - async trading
+         - unit weight = model num / 10;
 - Feature Idea
    - frame : common things vs individual things
       - log preprocessing : 자연물은 log로 가공
