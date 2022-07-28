@@ -45,5 +45,7 @@
      - annotate the top-level model , using Markdown (description, relevant information, algo description, dataset employed )
 
 # Ref
-- Mlflow + ray : https://medium.com/distributed-computing-with-ray/ray-mlflow-taking-distributed-machine-learning-applications-to-production-103f5505cb88
+- Mlflow + ray : 
+   - https://medium.com/distributed-computing-with-ray/ray-mlflow-taking-distributed-machine-learning-applications-to-production-103f5505cb88
+   - https://zzsza.github.io/mlops/2021/01/03/python-ray/
 - Async : https://www.youtube.com/watch?v=zAvWv_Wi0z0&list=TLPQMjgwNzIwMjI19aJ1ZCV9rw&index=1
