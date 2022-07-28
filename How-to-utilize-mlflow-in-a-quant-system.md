@@ -43,3 +43,6 @@
      - Staging / Production / Archived
   - Annotations and Descriptions
      - annotate the top-level model , using Markdown (description, relevant information, algo description, dataset employed )
+
+# Ref
+- Mlflow + ray : https://medium.com/distributed-computing-with-ray/ray-mlflow-taking-distributed-machine-learning-applications-to-production-103f5505cb88
