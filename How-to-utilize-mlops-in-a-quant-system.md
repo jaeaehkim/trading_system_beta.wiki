@@ -57,5 +57,6 @@
 - python socket
   - https://chichi-story.tistory.com/19?category=884466
   - https://wikidocs.net/115648
+  - https://itfordoit.tistory.com/82
 - django
   - https://bingbingba.tistory.com/2
