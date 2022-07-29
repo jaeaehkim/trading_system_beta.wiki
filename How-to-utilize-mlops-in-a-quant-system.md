@@ -64,3 +64,5 @@
   - https://itfordoit.tistory.com/82
 - django
   - https://bingbingba.tistory.com/2
+- test/log
+  - https://hwangheek.github.io/2019/python-logging/
