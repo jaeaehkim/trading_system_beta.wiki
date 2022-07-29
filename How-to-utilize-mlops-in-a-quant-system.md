@@ -1,5 +1,7 @@
 
 # Motivation
+![image](https://user-images.githubusercontent.com/35058063/181685383-fd51d3c2-9c31-4d8b-9059-549bbde1812a.png)
+
 - ML Model 실험의 체계적 파악의 필요성
    - 어떤 데이터를 이용해서 학습했는가?
    - 이 모델에서 사용된 Feature는 어떤 것이었는가?
