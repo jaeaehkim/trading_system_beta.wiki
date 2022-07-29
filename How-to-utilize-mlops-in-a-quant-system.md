@@ -66,3 +66,4 @@
   - https://bingbingba.tistory.com/2
 - test/log
   - https://hwangheek.github.io/2019/python-logging/
+  - https://docs.pytest.org/en/7.1.x/contents.html
