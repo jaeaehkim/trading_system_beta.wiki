@@ -22,6 +22,7 @@
    - frame : common things vs individual things
       - log preprocessing : 자연물은 log로 가공
    - ohlcv, option, spot-futures, microstructure data (trade data grouping)
+   - https://edition.cnn.com/markets/fear-and-greed
    - crypto fundamental
      - onchain data
        - 활성화 주소
