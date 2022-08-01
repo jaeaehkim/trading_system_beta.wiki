@@ -52,6 +52,7 @@
 - Mlops 
    - https://www.youtube.com/watch?v=I-sa8bOcOUk
    - https://speakerdeck.com/mlopskr/mlops-cuncu-jeongug-sidae-jeongri-byeonseongyun?slide=58
+   - uber : https://openproceedings.org/2020/conf/edbt/paper_217.pdf
 - Mlflow + ray : 
    - https://medium.com/distributed-computing-with-ray/ray-mlflow-taking-distributed-machine-learning-applications-to-production-103f5505cb88
    - https://zzsza.github.io/mlops/2021/01/03/python-ray/
