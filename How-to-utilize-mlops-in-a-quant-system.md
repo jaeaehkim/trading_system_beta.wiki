@@ -53,6 +53,11 @@
    - https://www.youtube.com/watch?v=I-sa8bOcOUk
    - https://speakerdeck.com/mlopskr/mlops-cuncu-jeongug-sidae-jeongri-byeonseongyun?slide=58
    - uber : https://openproceedings.org/2020/conf/edbt/paper_217.pdf
+   - google
+      - https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning?hl=ko
+      - https://research.google/pubs/pub43146/
+      - https://proceedings.neurips.cc/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf
+         - review : https://zzsza.github.io/data/2018/01/28/hidden-technical-debt-in-maching-learning-systems/
 - Mlflow + ray : 
    - https://medium.com/distributed-computing-with-ray/ray-mlflow-taking-distributed-machine-learning-applications-to-production-103f5505cb88
    - https://zzsza.github.io/mlops/2021/01/03/python-ray/
