@@ -50,6 +50,7 @@
 
 # Ref
 - Mlops 
+   - docs : https://github.com/jaeaehkim/awesome-mlops
    - https://www.youtube.com/watch?v=I-sa8bOcOUk
    - https://speakerdeck.com/mlopskr/mlops-cuncu-jeongug-sidae-jeongri-byeonseongyun?slide=58
    - uber : https://openproceedings.org/2020/conf/edbt/paper_217.pdf
