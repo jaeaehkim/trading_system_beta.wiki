@@ -1,6 +1,7 @@
 
 # Motivation
 ![image](https://user-images.githubusercontent.com/35058063/181685383-fd51d3c2-9c31-4d8b-9059-549bbde1812a.png)
+![image](https://user-images.githubusercontent.com/35058063/182057046-63559a21-3e1d-48c2-a431-3063a76e92f3.png)
 
 - ML Model 실험의 체계적 파악의 필요성
    - 어떤 데이터를 이용해서 학습했는가?
