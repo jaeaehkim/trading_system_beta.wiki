@@ -24,6 +24,8 @@
    - ohlcv, option, spot-futures, microstructure data (trade data grouping)
    - crypto fundamental
      - onchain data
+       - 활성화 주소
+       - 지갑 갯수
      - cryptoistic financial statement
      - supply/demand bitcoin 
        - stock to flow model
@@ -34,6 +36,8 @@
      - USDC+USDT weight
      - spot-futures
      - funding fee
+     - market cap diff
+     - option data
 
 
 
