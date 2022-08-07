@@ -33,7 +33,7 @@
      - hashrate
        - hash ribbon
    - spreadistic : ex) yield spread
-     - 미체결약정
+     - 미체결약정 : https://blog.naver.com/PostView.naver?blogId=low01033&logNo=222383895185&parentCategoryNo=&categoryNo=18&viewDate=&isShowPopularPosts=true&from=search
      - cme - 바이낸스, 코베-바이낸스
      - BTC-ETH
      - USDC+USDT weight
