@@ -33,6 +33,8 @@
      - hashrate
        - hash ribbon
    - spreadistic : ex) yield spread
+     - 미체결약정
+     - cme - 바이낸스, 코베-바이낸스
      - BTC-ETH
      - USDC+USDT weight
      - spot-futures
