@@ -67,6 +67,11 @@
    - https://www.youtube.com/watch?v=H-4ZIfOJDaw
    - https://towardsdatascience.com/feature-factories-pt-2-an-introduction-to-mlflow-873be3c66b66
    - https://towardsdatascience.com/tracking-ml-experiments-using-mlflow-7910197091bb
+   - mlflow blog 
+     - Mlproject : https://dailyheumsi.tistory.com/263
+     - Models : https://dailyheumsi.tistory.com/262?category=980484
+     - Model registry : https://dailyheumsi.tistory.com/261?category=980484
+     - Tracking Server : https://dailyheumsi.tistory.com/260?category=980484
 - Async
   - https://www.youtube.com/watch?v=zAvWv_Wi0z0&list=TLPQMjgwNzIwMjI19aJ1ZCV9rw&index=1
   - https://wikidocs.net/115650
