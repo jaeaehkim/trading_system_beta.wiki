@@ -46,7 +46,7 @@
 14. Structural Breaks
 15. Entropy Features
 16. Microstructural Features
-#### Useful Financial Features
+#### Useful Backtesting Info
 17. Understanding Strategy Risk
 18. Backtesting on Syntehtic Data
 #### High-Performance Computing Recipes
